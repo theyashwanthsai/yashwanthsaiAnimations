@@ -47,6 +47,7 @@ This skill covers the look and the motion. The rest of the film (brief, voice, t
 
 - Make an **original mascot** for the film: a proton, a cell, a coffee mug, a tiny astronaut. Give it big round eyes (pupils at 35–40 % of the eye), a small mouth and pink blush dots. That's enough to make it feel alive.
 - Run expressions off a `mood` prop: neutral, happy, surprised, worried, wink. Blink every 2.5–4 s, using a seeded offset per character.
+- **A mascot can talk.** Give it a few short lines in its own voice, and show each in a speech bubble: cream fill, a thick ink outline, one flat drop shadow, Inter 800 at about 46 px, and a tail pointing at the speaker. Pop the bubble in 0.12 s before the line, reveal each phrase on its voice time, and hold 0.35 s after. Size the box for the whole line up front, so the text never reflows. Open the mouth from the voice's loudness: an ink ellipse 0.04–0.24 of the body's radius tall, with a tongue when it's wide open.
 - Characters move on springs with damping ratio **0.5**, so they feel alive and land with two small bounces. Squash and stretch on every hop or catch.
 - Never copy another channel's characters, such as Kurzgesagt's birds. The charm should be yours.
 
@@ -78,6 +79,7 @@ This skill covers the look and the motion. The rest of the film (brief, voice, t
 - [ ] One palette, applied through the tokens. No off-palette color.
 - [ ] Glow only on light sources. No text glow.
 - [ ] The mascot is at least 170 px wide in its main shots and blinks.
+- [ ] Speech bubbles stay clear of labels, the time stamp and the caption band, and the mouth moves only while the voice does.
 - [ ] Every label points at something and is readable at phone size (34 px or more).
 - [ ] Color carries meaning (temperature, danger or time).
 - [ ] Every scene keeps moving for its whole length.

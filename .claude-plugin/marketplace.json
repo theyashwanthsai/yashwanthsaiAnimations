@@ -4,8 +4,8 @@
     "name": "yashwanthsaiAnimations contributors"
   },
   "metadata": {
-    "description": "Skills for making explainer videos in code (Remotion, SVG, three.js): one pipeline skill and three style skills. Install any of them on its own.",
-    "version": "1.0.0"
+    "description": "Skills for making explainer videos in code (Remotion, SVG, three.js): one pipeline skill, a voiceover skill and three style skills. Install any of them on its own.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -13,17 +13,27 @@
       "source": "./skills/explainer-studio",
       "strict": false,
       "skills": ["./"],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "The pipeline for coded explainer videos: brief, hook, timing from a local voiceover, motion written as numbers, a synthesized score, stills and motion QA, export. Bundles the tools for each step.",
       "license": "MIT",
       "keywords": ["remotion", "video", "explainer", "voiceover", "qa"]
+    },
+    {
+      "name": "voiceover",
+      "source": "./skills/voiceover",
+      "strict": false,
+      "skills": ["./"],
+      "version": "1.0.0",
+      "description": "Free local voiceover with caption timings for any video (Kokoro-82M, no API key): a voice per line, character voices by pitch, mouth curves for talking characters, timings as JSON and SRT.",
+      "license": "MIT",
+      "keywords": ["voiceover", "tts", "kokoro", "captions", "srt"]
     },
     {
       "name": "flat-cosmos-explainer",
       "source": "./skills/flat-cosmos-explainer",
       "strict": false,
       "skills": ["./"],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Flat-vector science explainer look in code: deep indigo space, glowing light sources, original mascots, pill labels, cutaways, color as temperature.",
       "license": "MIT",
       "keywords": ["remotion", "svg", "science", "explainer", "animation"]

@@ -1,0 +1,21 @@
+{
+  "voice": "bm_george",
+  "speed": 1.1,
+  "lang": "en-gb",
+  "preRoll": 0.35,
+  "lineGap": 0.22,
+  "sceneGap": 0.55,
+  "tail": 1.5,
+  "speakers": {
+    "acorn": {"voice": "af_heart", "lang": "en-us", "speed": 1.1, "pitch": 4}
+  },
+  "lines": [
+    {"scene": "hook", "chunks": ["Every oak tree", "started as one acorn."]},
+    {"scene": "hook", "chunks": ["Let me explain."]},
+    {"scene": "wait", "chunks": ["An acorn can wait", "a whole winter", "for the right moment."]},
+    {"scene": "wait", "speaker": "acorn", "chunks": ["Now?"]},
+    {"scene": "wait", "chunks": ["Not yet."]},
+    {"scene": "sprout", "chunks": ["When spring warms the soil,", "it splits open", "and sends down a root."]},
+    {"scene": "sprout", "speaker": "acorn", "pause": 0.4, "chunks": ["Finally!"]}
+  ]
+}

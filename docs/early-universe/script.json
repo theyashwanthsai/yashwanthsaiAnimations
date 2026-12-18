@@ -1,11 +1,14 @@
 {
-  "voice": "af_heart",
-  "speed": 1.05,
-  "lang": "en-us",
+  "voice": "bm_george",
+  "speed": 1.12,
+  "lang": "en-gb",
   "preRoll": 0.35,
   "lineGap": 0.22,
   "sceneGap": 0.55,
   "tail": 1.6,
+  "speakers": {
+    "proton": {"voice": "af_heart", "lang": "en-us", "speed": 1.1, "pitch": 3}
+  },
   "lines": [
     { "scene": "hook", "chunks": ["Most of the atoms", "in your body", "are 13.8 billion", "years old."],
       "say": ["Most of the atoms", "in your body", "are thirteen point eight billion", "years old."] },
@@ -18,15 +21,18 @@
     { "scene": "quarks", "chunks": ["A millionth", "of a second later,", "the universe was", "a boiling soup of quarks."] },
 
     { "scene": "proton", "chunks": ["They snapped together", "in threes,", "and our hero was born:", "a proton."] },
+    { "scene": "proton", "speaker": "proton", "chunks": ["Hello, universe!"] },
 
     { "scene": "reactor", "chunks": ["For a few minutes,", "the whole universe", "was a nuclear reactor,", "fusing protons and neutrons", "into helium."] },
     { "scene": "reactor", "chunks": ["Our proton dodged", "every collision."] },
+    { "scene": "reactor", "speaker": "proton", "speed": 0.9, "chunks": ["Nope!", "Nope!", "Nope!"] },
 
     { "scene": "fog", "chunks": ["Then came", "380,000 years", "of fog."],
       "say": ["Then came", "three hundred and eighty thousand years", "of fog."] },
     { "scene": "fog", "chunks": ["Light couldn't travel.", "It kept bouncing", "off loose electrons."] },
 
     { "scene": "atom", "chunks": ["Until things cooled enough", "for our proton", "to catch one,", "and become an atom."] },
+    { "scene": "atom", "speaker": "proton", "chunks": ["Finally!"] },
 
     { "scene": "light", "chunks": ["The fog cleared,", "and light", "finally broke free."] },
 
@@ -38,6 +44,7 @@
     { "scene": "payoff", "chunks": ["And our proton?"] },
     { "scene": "payoff", "chunks": ["13.8 billion years later,", "it's in a drop of water,", "inside you."],
       "say": ["Thirteen point eight billion years later,", "it's in a drop of water,", "inside you."] },
+    { "scene": "payoff", "speaker": "proton", "pause": 0.6, "chunks": ["Hello, you!"] },
 
     { "scene": "end", "chunks": ["So part of you", "is almost as old", "as time."] }
   ]

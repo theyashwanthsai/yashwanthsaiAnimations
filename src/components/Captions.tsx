@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ci} from '../lib/anim';
 import {C, SANS} from '../theme';
-import {FPS, VO} from '../timeline';
+import {emWidth} from '../lib/text';
+import {FPS, LINES} from '../timeline';
 
 // Phrase-by-phrase captions (story-short-3d skill): white Inter 800, dark stroke, no box, no glow.
 // They live in the caption band (y 1440-1580); scene graphics stay out of it.
@@ -10,8 +11,9 @@ type Chunk = {text: string; start: number; end: number};
 
 const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = [];
-  VO.lines.forEach((line, li) => {
-    const nextLine = VO.lines[li + 1];
+  LINES.forEach((line, li) => {
+    if (line.speaker) return; // characters speak in speech bubbles, not in the caption band
+    const nextLine = LINES[li + 1];
     line.chunks.forEach((c, ci2) => {
       const isLast = ci2 === line.chunks.length - 1;
       const holdEnd = isLast
@@ -27,16 +29,9 @@ const CHUNKS: Chunk[] = (() => {
 const KEYWORDS = new Set(['proton', 'quarks', 'helium', 'electrons', 'atom', 'microwaves', 'stars', 'you', 'time']);
 const isKeyword = (w: string) => /\d/.test(w) || KEYWORDS.has(w.toLowerCase().replace(/[^a-z]/g, ''));
 
-// Every phrase on one line: estimated Inter 800 advance widths in em, rounded up so the estimate never
-// under-sizes. No layout measuring at render time, so every frame renders the same.
+// Every phrase on one line, sized from estimated glyph widths (no layout measuring at render time).
 const BASE = 66;
 const MAX_W = 880;
-const emWidth = (s: string) =>
-  [...s].reduce(
-    (a, ch) =>
-      a + (ch === ' ' ? 0.3 : /[.,:;!?'’]/.test(ch) ? 0.34 : /[0-9]/.test(ch) ? 0.66 : /[mwMW]/.test(ch) ? 0.9 : /[iljtfrI]/.test(ch) ? 0.42 : 0.62),
-    0,
-  );
 const fitSize = (s: string) => Math.min(BASE, Math.floor(MAX_W / emWidth(s)));
 
 const Word: React.FC<{w: string}> = ({w}) => (

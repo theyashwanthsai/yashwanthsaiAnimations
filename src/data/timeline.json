@@ -2,141 +2,147 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "duration": 66.859,
- "totalFrames": 2006,
+ "duration": 78.598,
+ "totalFrames": 2358,
  "scenes": [
   {
    "id": "hook",
    "start": 0,
-   "end": 5.89,
+   "end": 6.509,
    "startFrame": 0,
-   "endFrame": 177
+   "endFrame": 195
   },
   {
    "id": "rewind",
-   "start": 5.89,
-   "end": 10.301,
-   "startFrame": 177,
-   "endFrame": 309
+   "start": 6.509,
+   "end": 11.389,
+   "startFrame": 195,
+   "endFrame": 342
   },
   {
    "id": "inflation",
-   "start": 10.301,
-   "end": 15.651,
-   "startFrame": 309,
-   "endFrame": 470
+   "start": 11.389,
+   "end": 17.145,
+   "startFrame": 342,
+   "endFrame": 514
   },
   {
    "id": "quarks",
-   "start": 15.651,
-   "end": 19.999,
-   "startFrame": 470,
-   "endFrame": 600
+   "start": 17.145,
+   "end": 22.025,
+   "startFrame": 514,
+   "endFrame": 661
   },
   {
    "id": "proton",
-   "start": 19.999,
-   "end": 24.261,
-   "startFrame": 600,
-   "endFrame": 728
+   "start": 22.025,
+   "end": 27.95,
+   "startFrame": 661,
+   "endFrame": 839
   },
   {
    "id": "reactor",
-   "start": 24.261,
-   "end": 32.924,
-   "startFrame": 728,
-   "endFrame": 988
+   "start": 27.95,
+   "end": 38.954,
+   "startFrame": 839,
+   "endFrame": 1169
   },
   {
    "id": "fog",
-   "start": 32.924,
-   "end": 40.051,
-   "startFrame": 988,
-   "endFrame": 1202
+   "start": 38.954,
+   "end": 46.764,
+   "startFrame": 1169,
+   "endFrame": 1403
   },
   {
    "id": "atom",
-   "start": 40.051,
-   "end": 44.697,
-   "startFrame": 1202,
-   "endFrame": 1341
+   "start": 46.764,
+   "end": 52.6,
+   "startFrame": 1403,
+   "endFrame": 1578
   },
   {
    "id": "light",
-   "start": 44.697,
-   "end": 47.765,
-   "startFrame": 1341,
-   "endFrame": 1433
+   "start": 52.6,
+   "end": 56.009,
+   "startFrame": 1578,
+   "endFrame": 1680
   },
   {
    "id": "cmb",
-   "start": 47.765,
-   "end": 52.197,
-   "startFrame": 1433,
-   "endFrame": 1566
+   "start": 56.009,
+   "end": 60.847,
+   "startFrame": 1680,
+   "endFrame": 1825
   },
   {
    "id": "stars",
-   "start": 52.197,
-   "end": 56.545,
-   "startFrame": 1566,
-   "endFrame": 1696
+   "start": 60.847,
+   "end": 65.621,
+   "startFrame": 1825,
+   "endFrame": 1969
   },
   {
    "id": "payoff",
-   "start": 56.545,
-   "end": 62.712,
-   "startFrame": 1696,
-   "endFrame": 1881
+   "start": 65.621,
+   "end": 73.811,
+   "startFrame": 1969,
+   "endFrame": 2214
   },
   {
    "id": "end",
-   "start": 62.712,
-   "end": 66.859,
-   "startFrame": 1881,
-   "endFrame": 2006
+   "start": 73.811,
+   "end": 78.598,
+   "startFrame": 2214,
+   "endFrame": 2358
   }
  ],
  "cues": {
   "hook.atoms": 0.5,
-  "hook.label": 1.41,
-  "hook.number": 2.01,
-  "hook.yearsOld": 3.71,
-  "hook.dive": 4.802,
-  "rewind.go": 6.24,
-  "rewind.melt": 9.06,
-  "rewind.flash": 10.101,
-  "inflation.stretch": 12.241,
-  "inflation.number": 13.421,
-  "inflation.zeros": 14.481,
-  "quarks.label": 18.481,
-  "proton.snap": 20.599,
-  "proton.born": 22.169,
-  "proton.label": 23.239,
-  "reactor.chart": 27.961,
-  "reactor.dodge": 30.819,
-  "fog.count": 33.834,
-  "fog.light": 36.459,
-  "fog.electrons": 38.759,
-  "atom.cool": 40.401,
-  "atom.catch": 42.821,
-  "atom.label": 43.491,
-  "light.clear": 45.047,
-  "light.free": 46.387,
-  "cmb.label": 48.645,
-  "cmb.stretch": 50.125,
-  "stars.collapse": 53.867,
-  "stars.ignite": 54.857,
-  "stars.label": 55.357,
-  "payoff.question": 56.895,
-  "payoff.today": 58.181,
-  "payoff.water": 60.511,
-  "payoff.you": 61.761,
-  "end.glow": 63.062,
-  "end.title": 65.409,
-  "end.circle": 62.611,
-  "end.bubble": 63.412,
-  "end.wink": 65.909
+  "hook.label": 1.61,
+  "hook.number": 2.15,
+  "hook.yearsOld": 4.131,
+  "hook.dive": 5.335,
+  "rewind.go": 6.859,
+  "rewind.melt": 10.039,
+  "rewind.flash": 11.189,
+  "inflation.stretch": 13.389,
+  "inflation.number": 14.819,
+  "inflation.zeros": 15.909,
+  "quarks.label": 20.125,
+  "proton.snap": 22.625,
+  "proton.born": 24.455,
+  "proton.label": 25.605,
+  "proton.hello": 26.691,
+  "reactor.chart": 31.73,
+  "reactor.warn": 34.749,
+  "reactor.dodge": 37.337,
+  "reactor.dodge2": 37.817,
+  "reactor.dodge3": 38.177,
+  "fog.count": 39.914,
+  "fog.light": 43.087,
+  "fog.electrons": 45.467,
+  "atom.cool": 47.114,
+  "atom.catch": 49.674,
+  "atom.label": 50.214,
+  "atom.finally": 51.665,
+  "light.clear": 52.95,
+  "light.free": 54.51,
+  "cmb.label": 56.899,
+  "cmb.stretch": 58.579,
+  "stars.collapse": 62.627,
+  "stars.ignite": 63.677,
+  "stars.label": 64.347,
+  "payoff.question": 65.971,
+  "payoff.today": 67.3,
+  "payoff.water": 69.85,
+  "payoff.you": 71.25,
+  "payoff.hello": 72.786,
+  "end.glow": 74.161,
+  "end.title": 77.148,
+  "end.circle": 72.1,
+  "end.bubble": 72.486,
+  "end.wink": 77.648
  },
  "sfx": [
   {
@@ -183,463 +189,481 @@
   },
   {
    "type": "pop",
-   "time": 1.443,
+   "time": 1.643,
    "gain": 0.6,
    "pan": 0
   },
   {
    "type": "thud",
-   "time": 2.043,
+   "time": 2.183,
    "gain": 0.8,
    "pan": 0
   },
   {
    "type": "whoosh",
-   "time": 4.685,
+   "time": 5.218,
    "gain": 0.7,
    "pan": 0
   },
   {
    "type": "rewind",
-   "time": 6.273,
+   "time": 6.892,
    "gain": 0.9,
    "pan": 0
   },
   {
    "type": "flash",
-   "time": 10.134,
+   "time": 11.222,
    "gain": 1,
    "pan": 0
   },
   {
    "type": "boom",
-   "time": 12.274,
+   "time": 13.422,
    "gain": 1,
    "pan": 0
   },
   {
    "type": "thud",
-   "time": 13.454,
+   "time": 14.852,
    "gain": 0.7,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 13.654,
+   "time": 15.052,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 13.804,
+   "time": 15.202,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 13.954,
+   "time": 15.352,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.104,
+   "time": 15.502,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.254,
+   "time": 15.652,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.514,
+   "time": 15.942,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.584,
+   "time": 16.012,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.654,
+   "time": 16.082,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "tick",
-   "time": 14.724,
+   "time": 16.152,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "bubble",
-   "time": 15.984,
+   "time": 17.478,
    "gain": 0.35,
    "pan": -1
   },
   {
    "type": "bubble",
-   "time": 16.354,
+   "time": 17.848,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "bubble",
-   "time": 16.724,
+   "time": 18.218,
    "gain": 0.35,
    "pan": 1
   },
   {
    "type": "bubble",
-   "time": 17.094,
+   "time": 18.588,
    "gain": 0.35,
    "pan": -0.5
   },
   {
    "type": "bubble",
-   "time": 17.464,
+   "time": 18.958,
    "gain": 0.35,
    "pan": 0.5
   },
   {
    "type": "bubble",
-   "time": 17.834,
+   "time": 19.328,
    "gain": 0.35,
    "pan": -1
   },
   {
    "type": "bubble",
-   "time": 18.204,
+   "time": 19.698,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "bubble",
-   "time": 18.574,
+   "time": 20.068,
    "gain": 0.35,
    "pan": 1
   },
   {
    "type": "bubble",
-   "time": 18.944,
+   "time": 20.438,
    "gain": 0.35,
    "pan": -0.5
   },
   {
    "type": "bubble",
-   "time": 19.314,
+   "time": 20.808,
    "gain": 0.35,
    "pan": 0.5
   },
   {
    "type": "pop",
-   "time": 18.514,
+   "time": 20.158,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "snap",
-   "time": 20.832,
+   "time": 22.858,
    "gain": 0.7,
    "pan": -1
   },
   {
    "type": "snap",
-   "time": 20.952,
+   "time": 22.978,
    "gain": 0.7,
    "pan": 0
   },
   {
    "type": "snap",
-   "time": 21.072,
+   "time": 23.098,
    "gain": 0.7,
    "pan": 1
   },
   {
    "type": "born",
-   "time": 22.202,
+   "time": 24.488,
    "gain": 0.9,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 23.272,
+   "time": 25.638,
    "gain": 0.6,
    "pan": 0
   },
   {
    "type": "fuse",
-   "time": 24.794,
+   "time": 28.483,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 25.414,
+   "time": 29.103,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 26.034,
+   "time": 29.723,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 26.654,
+   "time": 30.343,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 27.274,
+   "time": 30.963,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 27.894,
+   "time": 31.583,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 28.514,
+   "time": 32.203,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "fuse",
-   "time": 29.134,
+   "time": 32.823,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "pop",
-   "time": 27.994,
+   "time": 31.763,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "dodge",
-   "time": 30.852,
+   "time": 37.37,
    "gain": 0.75,
    "pan": -0.6
   },
   {
    "type": "dodge",
-   "time": 31.302,
+   "time": 37.85,
    "gain": 0.75,
    "pan": 0.6
   },
   {
    "type": "dodge",
-   "time": 31.752,
+   "time": 38.21,
    "gain": 0.6,
    "pan": -0.3
   },
   {
+   "type": "pop",
+   "time": 26.604,
+   "gain": 0.25,
+   "pan": 0.3
+  },
+  {
+   "type": "pop",
+   "time": 51.578,
+   "gain": 0.25,
+   "pan": 0.3
+  },
+  {
+   "type": "pop",
+   "time": 37.25,
+   "gain": 0.2,
+   "pan": 0
+  },
+  {
    "type": "counter",
-   "time": 33.867,
+   "time": 39.947,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "ping",
-   "time": 36.642,
+   "time": 43.27,
    "gain": 0.35,
    "pan": -1
   },
   {
    "type": "ping",
-   "time": 37.062,
+   "time": 43.69,
    "gain": 0.35,
    "pan": 1
   },
   {
    "type": "ping",
-   "time": 37.482,
+   "time": 44.11,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "ping",
-   "time": 37.902,
+   "time": 44.53,
    "gain": 0.35,
    "pan": -1
   },
   {
    "type": "ping",
-   "time": 38.322,
+   "time": 44.95,
    "gain": 0.35,
    "pan": 1
   },
   {
    "type": "ping",
-   "time": 38.742,
+   "time": 45.37,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 38.792,
+   "time": 45.5,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "cool",
-   "time": 40.434,
+   "time": 47.147,
    "gain": 0.28,
    "pan": 0
   },
   {
    "type": "catch",
-   "time": 43.104,
+   "time": 49.957,
    "gain": 0.9,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 43.524,
+   "time": 50.247,
    "gain": 0.6,
    "pan": 0
   },
   {
    "type": "clear",
-   "time": 45.08,
+   "time": 52.983,
    "gain": 1,
    "pan": 0
   },
   {
    "type": "shimmer",
-   "time": 46.42,
+   "time": 54.543,
    "gain": 0.8,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 48.678,
+   "time": 56.932,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "stretch",
-   "time": 50.158,
+   "time": 58.612,
    "gain": 0.32,
    "pan": 0
   },
   {
    "type": "swell",
-   "time": 53.9,
+   "time": 62.66,
    "gain": 0.55,
    "pan": 0
   },
   {
    "type": "ignite",
-   "time": 54.89,
+   "time": 63.71,
    "gain": 0.9,
    "pan": 0
   },
   {
    "type": "ignite",
-   "time": 55.17,
+   "time": 63.99,
    "gain": 0.45,
    "pan": 1
   },
   {
    "type": "ignite",
-   "time": 55.35,
+   "time": 64.17,
    "gain": 0.45,
    "pan": 0
   },
   {
    "type": "ignite",
-   "time": 55.53,
+   "time": 64.35,
    "gain": 0.45,
    "pan": -1
   },
   {
    "type": "ignite",
-   "time": 55.71,
+   "time": 64.53,
    "gain": 0.45,
    "pan": 1
   },
   {
    "type": "ignite",
-   "time": 55.89,
+   "time": 64.71,
    "gain": 0.45,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 55.39,
+   "time": 64.38,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "whoosh",
-   "time": 56.628,
+   "time": 65.704,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "counter",
-   "time": 58.214,
+   "time": 67.333,
    "gain": 0.45,
    "pan": 0
   },
   {
    "type": "bloop",
-   "time": 60.544,
+   "time": 69.883,
    "gain": 0.8,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 60.994,
+   "time": 70.333,
    "gain": 0.35,
    "pan": 0
   },
   {
    "type": "whoosh",
-   "time": 61.694,
+   "time": 71.183,
    "gain": 0.6,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 62.644,
+   "time": 72.133,
    "gain": 0.3,
    "pan": 0
   },
   {
    "type": "shimmer",
-   "time": 63.095,
+   "time": 74.194,
    "gain": 0.5,
    "pan": 0
   },
   {
    "type": "pop",
-   "time": 63.445,
+   "time": 72.519,
    "gain": 0.4,
    "pan": 0
   },
   {
    "type": "chime",
-   "time": 65.442,
+   "time": 77.181,
    "gain": 0.6,
    "pan": 0
   },
   {
    "type": "twinkle",
-   "time": 65.942,
+   "time": 77.681,
    "gain": 0.55,
    "pan": 0
   }

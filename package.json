@@ -34,7 +34,7 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "node tools/check-skills.mjs && eslint src && tsc"
   },
   "allowScripts": {
     "esbuild": false

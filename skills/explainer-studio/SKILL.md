@@ -14,14 +14,14 @@ The tools are in this skill's `scripts/` folder and starter files are in `templa
 
 | Tool | What it does | Needs |
 |---|---|---|
-| `scripts/voiceover.py` | `script.json` → the voice `public/audio/vo.wav` and phrase timings `src/data/vo.json` | Python 3.10+ with `kokoro-onnx`, `soundfile`, `numpy`, and the Kokoro-82M model files |
+| `scripts/voiceover.py` | `script.json` → the voice `public/audio/vo.wav` and phrase timings `src/data/vo.json`, with a voice per line, character voices and mouth curves (`--srt` adds SubRip captions) | Python 3.10+ with `kokoro-onnx`, `soundfile`, `numpy`, and the Kokoro-82M model files |
 | `scripts/build-timeline.mjs` | `vo.json` + the film's beats → `src/data/timeline.json`, the master clock | Node 18+ |
 | `scripts/synth_audio.py` | the clock → score, SFX, mix and the master `public/audio/mix.wav` (uses `audio_kit.py`) | Python with `numpy`, `soundfile`; ffmpeg |
 | `scripts/stills.mjs` | stills across every scene, tiled into contact sheets in `out/stills/` | a Remotion project; ffmpeg |
 | `scripts/qa.mjs` | format, freezes, motion per scene and per cut, loudness | ffmpeg and ffprobe |
 | `scripts/make-grain.mjs` | 8 seeded film-grain tiles in `public/grain/` | Node 18+ |
 
-Kokoro's model files (`kokoro-v1.0.onnx`, `voices-v1.0.bin`) come from the kokoro-onnx releases on GitHub. Put them in `~/tts-models/kokoro/` or point `KOKORO_DIR` at them.
+Kokoro's model files (`kokoro-v1.0.onnx`, `voices-v1.0.bin`) come from the [kokoro-onnx model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) on GitHub. Put them in `~/tts-models/kokoro/` or point `KOKORO_DIR` at them.
 
 Pick one look and use it for the whole film. Each look is its own skill:
 
@@ -47,6 +47,7 @@ Keep it in `docs/<film>/BRIEF.md`, starting from `templates/BRIEF.md`:
 - **The first spoken line is the hook.** Use a bold, true claim and then "Let me explain." Never open with background.
 - **One idea per scene.** A scene ends when its idea lands.
 - **Give the film a protagonist,** even in science: one proton, one coin, one cell. A character makes facts feel like a story.
+- **Let the protagonist speak, a little.** Two to four reactions of one to four words, such as "Nope!" or "Finally!", in its own voice. They turn a diagram into a scene and leave the narrator in charge. Show them in speech bubbles, not in the caption band.
 - **Pay off the hook at the end.** The last line answers the first.
 - **Aim for about 155 spoken words a minute** with a local voice at speed 1.0. A 70 s short is about 170 words.
 
@@ -56,6 +57,7 @@ Keep it in `docs/<film>/BRIEF.md`, starting from `templates/BRIEF.md`:
 2. Generate the voice locally:
    `python <skill-dir>/scripts/voiceover.py docs/<film>/script.json`
    It uses Kokoro-82M (Apache-2.0) and writes `public/audio/vo.wav` plus `src/data/vo.json` with per-line and per-phrase start and end times. Kokoro returns no word timings, so phrase times are estimated from phoneme counts and snapped to the nearest pause.
+   Any line can change `voice`, `speed`, `lang`, `pitch` (in semitones) or `gain`, or add a `pause` before it. Name characters in a top-level `speakers` map and give their lines a `speaker`. Those lines get a `mouth` curve in `vo.json`: one value per video frame (`--fps`), from 0 (shut) to 1. A pitch of +3 to +5 makes a small character, and −2 to −4 a big one, at the same tempo. The standalone `voiceover` skill documents the same tool for videos made outside this pipeline.
 3. Name the film's beats in `docs/<film>/beats.mjs`, starting from `templates/beats.mjs`: cues pinned to phrases, and SFX hits pinned to cues. Then build the clock:
    `node <skill-dir>/scripts/build-timeline.mjs --beats docs/<film>/beats.mjs`
    It writes `src/data/timeline.json`: scenes (each starts 0.35 s before its first word), cues and SFX hits. Scenes, captions, labels, SFX hits and music cues **all read from this one file**. Don't time anything by hand.
@@ -111,7 +113,7 @@ The damping ratio is ζ = c / (2√(k·m)). Remotion's default `spring()` (mass 
 
 ## 6. Sound
 
-- **Voice.** Kokoro on CPU or GPU. Good explainer voices are `af_heart`, `bm_george`, `bm_fable` and `am_michael`. Leave about 0.25 s between lines and 0.6 s at scene breaks.
+- **Voice.** Kokoro on CPU or GPU. Good explainer voices are `af_heart`, `bm_george`, `bm_fable` and `am_michael`. At speed 1.0 they read 168, 154, 182 and 150 words a minute, so set the speed for 155–170 (`bm_george` at about 1.1). British voices need `"lang": "en-gb"`. Leave about 0.25 s between lines and 0.6 s at scene breaks. Give a character a base voice unlike the narrator's, then pitch it.
 - **Score.** Synthesize it in code, with no samples or licenses. `audio_kit.py` has the parts: detuned pads, plucks, a sub, bells, glides, filtered noise, and a 24-sound SFX bank (`whoosh`, `pop`, `tick`, `boom`, `flash`, `shimmer`, `chime`, `swell`, `ignite` and more; the full list is in `sfx_make`). Write the film's score as `build_music(kit, tl, n)` in `docs/<film>/score.py`, starting from `templates/score.py`. A pad follows the story's temperature or mood, and a filter opens on reveals. Plucks give character beats, a sub drop marks big moments, filtered-noise whooshes carry transitions, and high partials make shimmer. Without a score file you get `default_score`: one chord per scene.
 - **One command mixes and masters:**
   `python <skill-dir>/scripts/synth_audio.py --score docs/<film>/score.py`

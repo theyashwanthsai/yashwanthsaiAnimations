@@ -4,13 +4,13 @@ import {AbsoluteFill, random} from 'remotion';
 import {Ball, Glow} from '../components/Art';
 import {Chip} from '../components/Labels';
 import {useSceneFrame} from '../components/Scene';
-import {HX, HY} from '../layers/Hero';
+import {DODGE_X, HX, HY} from '../layers/Hero';
 import {ci, EASE_OUT} from '../lib/anim';
 import {C, SANS} from '../theme';
 import {cueF, FPS, sceneLen, TL} from '../timeline';
 
 // REACTOR — "For a few minutes, the whole universe was a nuclear reactor, fusing protons and neutrons
-// into helium. Our proton dodged every collision."
+// into helium. Our proton dodged every collision." The proton: "Nope! Nope! Nope!"
 // Fusion events are read from the same timeline as their "fuse" sounds.
 const N = 34;
 const NUC = new Array(N).fill(0).map((_, i) => ({
@@ -48,7 +48,7 @@ export const Reactor: React.FC = () => {
   const f = useSceneFrame();
   const len = sceneLen('reactor');
   const chart = cueF('reactor.chart', 'reactor');
-  const dodge = cueF('reactor.dodge', 'reactor');
+  const dodges = [cueF('reactor.dodge', 'reactor'), cueF('reactor.dodge2', 'reactor'), cueF('reactor.dodge3', 'reactor')];
   const fill = ci(f, [chart + 4, chart + 22], [0, 1], EASE_OUT);
 
   return (
@@ -91,17 +91,18 @@ export const Reactor: React.FC = () => {
             </g>
           );
         })}
-        {/* two near-misses for the dodge */}
-        {[0, 1].map((i) => {
-          const at = dodge + (i === 0 ? 3 : 15);
-          const u = f - at;
-          if (u < -8 || u > 10) return null;
-          const dir = i === 0 ? 1 : -1;
-          const x = HX - dir * 620 + dir * ci(u, [-8, 10], [0, 1240]);
+        {/* a near-miss on each "Nope!": a nucleus falls through the spot the hero just left, 45 px past it on the far
+            side, and reaches the hero's height 4 frames after the "Nope!", once the sidestep is done */}
+        {dodges.map((d, i) => {
+          const u = f - (d + 4);
+          if (u < -13 || u > 15) return null;
+          const from = DODGE_X[i];
+          const x = HX + from + 45 * Math.sign(from - DODGE_X[i + 1]);
+          const y = HY + 75 * u;
           return (
             <g key={`m${i}`}>
-              <line x1={x - dir * 120} y1={HY - 4} x2={x} y2={HY - 4} stroke={C.cream} strokeWidth={14} strokeLinecap="round" opacity={0.35} />
-              <Ball x={x} y={HY - 4} r={22} color={i === 0 ? 'slate' : 'coral'} />
+              <line x1={x} y1={y - 150} x2={x} y2={y} stroke={C.cream} strokeWidth={14} strokeLinecap="round" opacity={0.35} />
+              <Ball x={x} y={y} r={22} color={i === 1 ? 'coral' : 'slate'} />
             </g>
           );
         })}

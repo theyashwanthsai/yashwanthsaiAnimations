@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Ball, blinkAt, Glow, Mascot, Mood} from '../components/Art';
+import {SpeechBubble} from '../components/Speech';
 import {bob, ci, EASE_IO, EASE_OUT, springZ} from '../lib/anim';
 import {C} from '../theme';
-import {TL} from '../timeline';
+import {LINES, mouthAt, TL} from '../timeline';
 
 // Our hero, one continuous layer from its birth (PROTON) to the moment light breaks free (LIGHT).
 // Every pose is a pure function of time, keyed to the voiceover cues.
@@ -34,6 +35,27 @@ const keys = (t: number, ks: [number, number][], ease = EASE_OUT) => {
   return ks[ks.length - 1][1];
 };
 
+// --- dodge (REACTOR): one sidestep on each of the proton's "Nope!"s: left, right, then back toward the middle.
+// DODGE_X is where the hero stands before and after each step; the reactor drops a nucleus through each spot it leaves.
+export const DODGE_X = [0, -130, 125, -35];
+const D1 = TL.cues['reactor.dodge'];
+const D2 = Math.max(TL.cues['reactor.dodge2'], D1 + 0.26);
+const D3 = Math.max(TL.cues['reactor.dodge3'], D2 + 0.26);
+const DODGE: [number, number][] = [
+  [D1 - 0.05, DODGE_X[0]],
+  [D1 + 0.12, DODGE_X[1]],
+  [D2 - 0.05, DODGE_X[1]],
+  [D2 + 0.11, DODGE_X[2]],
+  [D3 - 0.05, DODGE_X[2]],
+  [D3 + 0.09, DODGE_X[3]],
+  [D3 + 0.37, 0],
+];
+const dodgeX = (t: number) => keys(t, DODGE);
+
+// --- the proton's own lines while this layer shows it, each bubble boxed clear of the labels and the time stamp
+const HERO_LINES = LINES.filter((l) => l.speaker === 'proton' && ['proton', 'reactor', 'atom'].includes(l.scene));
+const BOX: Record<string, {x: number; y: number}> = {proton: {x: 730, y: 590}, reactor: {x: 540, y: 600}, atom: {x: 730, y: 590}};
+
 export const Hero: React.FC = () => {
   const frame = useCurrentFrame();
   const fps = TL.fps;
@@ -63,27 +85,8 @@ export const Hero: React.FC = () => {
   const quarksVis = ci(t, [born, born + 0.7], [1, 0.28]);
 
   // --- dodge (REACTOR)
-  const dg = cue('reactor.dodge');
-  const dx = keys(t, [
-    [dg - 0.05, 0],
-    [dg + 0.12, -130],
-    [dg + 0.42, -130],
-    [dg + 0.58, 125],
-    [dg + 0.88, 125],
-    [dg + 1.02, -35],
-    [dg + 1.3, 0],
-  ]);
-  const vel = Math.abs(
-    keys(t + 1 / fps, [
-      [dg - 0.05, 0],
-      [dg + 0.12, -130],
-      [dg + 0.42, -130],
-      [dg + 0.58, 125],
-      [dg + 0.88, 125],
-      [dg + 1.02, -35],
-      [dg + 1.3, 0],
-    ]) - dx,
-  );
+  const dx = dodgeX(t);
+  const vel = Math.abs(dodgeX(t + 1 / fps) - dx);
   // --- reach for an electron (FOG)
   const fe = cue('fog.electrons');
   const reach = keys(t, [
@@ -128,14 +131,16 @@ export const Hero: React.FC = () => {
   const lc = cue('light.clear');
   let mood: Mood = 'happy';
   if (t >= cue('proton.label') && t < cue('proton.label') + 1.0) mood = 'joy';
-  if (t >= dg - 0.1 && t < dg + 1.3) mood = 'worried';
-  if (t >= dg + 1.3 && t < dg + 1.9) mood = 'joy';
+  if (t >= cue('reactor.warn') && t < D3 + 0.3) mood = 'worried';
+  if (t >= D3 + 0.3 && t < D3 + 0.9) mood = 'joy';
   if (t >= S('fog').start + 0.3) mood = 'neutral';
   if (t >= fe + 0.75 && t < S('atom').start) mood = 'worried';
   if (t >= ac + 0.1) mood = 'joy';
   if (t >= ac + 1.0) mood = 'happy';
   if (t >= lc) mood = 'awe';
   if (t >= cue('light.free') + 0.25) mood = 'joy';
+  const speaking = HERO_LINES.find((l) => t >= l.start && t < l.end);
+  if (speaking?.scene === 'atom') mood = 'joy'; // "Finally!"
   const lookX = t < S('fog').start ? Math.sin(t * 0.9) * 0.8 : t < fe ? Math.sin(t * 1.6) : t < ac ? 1 : Math.sin(t * 0.7) * 0.5;
   const lookY = t >= lc ? -1 : 0;
   const blink = mood === 'joy' ? 0 : blinkAt(frame, fps, 11);
@@ -198,6 +203,7 @@ export const Hero: React.FC = () => {
             quarkSpin={spin}
             face={face}
             electron={orbiting ? {phase, show: ci(t, [ac, ac + 0.25], [0, 1]), tilt: TILT} : undefined}
+            talk={speaking ? mouthAt(speaking, t) : undefined}
           />
         ) : null}
         {t >= coolT && !orbiting ? (
@@ -206,6 +212,15 @@ export const Hero: React.FC = () => {
             <Ball x={ax} y={ay} r={16} color="teal" />
           </g>
         ) : null}
+        {HERO_LINES.map((l, i) => (
+          <SpeechBubble
+            key={i}
+            line={l}
+            t={t}
+            {...BOX[l.scene]}
+            to={l.scene === 'reactor' ? {x, y: y - r * sy - 12} : {x: x + 0.45 * r, y: y - 0.85 * r}}
+          />
+        ))}
       </svg>
     </AbsoluteFill>
   );

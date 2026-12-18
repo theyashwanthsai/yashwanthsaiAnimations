@@ -86,6 +86,7 @@ export const Mascot: React.FC<{
   face?: number; // 0..1 face visibility
   electron?: {phase: number; show: number; tilt?: number};
   opacity?: number;
+  talk?: number; // set while talking: 0 shut .. 1 wide open, from the voice (lip flaps)
 }> = ({
   id,
   x,
@@ -103,6 +104,7 @@ export const Mascot: React.FC<{
   face = 1,
   electron,
   opacity = 1,
+  talk,
 }) => {
   const eyeOpen = Math.max(0.08, 1 - blink);
   const big = mood === 'surprised' || mood === 'awe';
@@ -159,6 +161,18 @@ export const Mascot: React.FC<{
 
   const mouth = () => {
     const y0 = 0.3 * r;
+    if (talk !== undefined) {
+      const open = Math.max(0, Math.min(1, talk));
+      const h = (0.04 + 0.2 * open) * r;
+      const w = (0.12 + 0.05 * open) * r;
+      const cy = y0 + 0.05 * r;
+      return (
+        <g>
+          <ellipse cx={0} cy={cy} rx={w} ry={h / 2} fill={ink} />
+          {open > 0.3 ? <ellipse cx={0} cy={cy + h * 0.24} rx={w * 0.55} ry={h * 0.17} fill="#FF7A8C" /> : null}
+        </g>
+      );
+    }
     switch (mood) {
       case 'surprised':
       case 'awe':

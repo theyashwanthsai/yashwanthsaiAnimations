@@ -3,14 +3,15 @@ import {AbsoluteFill, random} from 'remotion';
 import {Ball, blinkAt, Glow, Mascot, Mood} from '../components/Art';
 import {BUST_ATOMS, Bust, DIVE_ATOM, Starfield} from '../components/Cosmos';
 import {Pill} from '../components/Labels';
+import {SpeechBubble} from '../components/Speech';
 import {useSceneFrame} from '../components/Scene';
 import {bob, ci, EASE_IO, EASE_OUT, lerp, springZ} from '../lib/anim';
 import {lineClear} from '../lib/zones';
 import {C, SERIF_ITALIC} from '../theme';
-import {CueName, cueF, FPS, scene, TL} from '../timeline';
+import {CueName, cueF, FPS, LINES, mouthAt, scene, TL} from '../timeline';
 
-// PAYOFF + END — "And our proton? 13.8 billion years later, it's in a drop of water, inside you.
-//                 So part of you is almost as old as time."
+// PAYOFF + END — "And our proton? 13.8 billion years later, it's in a drop of water, inside you."
+//                 The proton, from the callout: "Hello, you!" Then: "So part of you is almost as old as time."
 // One continuous camera: our atom -> a water molecule -> a drop -> pull back out of the same atom
 // the hook dived into. Placed with SceneSlot id="payoff" last, so payoff -> end has no cut.
 
@@ -25,6 +26,9 @@ const H_L = {x: 378, y: 810}; // H-O-H 104.5 degrees
 const H_R = {x: 702, y: 810};
 const BUBBLE = {x: Math.min(860, P.x + 310), y: P.y - 10, r: 106};
 const DASHES = 18; // editorial dashed circle
+// the proton's last line, from inside you: its bubble sits above-left of the callout and points at it
+const HELLO = LINES.find((l) => l.speaker === 'proton' && l.scene === 'payoff');
+const SAY = {x: Math.max(250, BUBBLE.x - 130), y: BUBBLE.y - BUBBLE.r - 78};
 const DROP = 'M 540 420 C 610 560 880 720 880 950 A 340 340 0 0 1 200 950 C 200 720 470 560 540 420 Z';
 
 const STREAKS = new Array(70).fill(0).map((_, i) => ({
@@ -239,12 +243,14 @@ export const Finale: React.FC = () => {
                   mood={wink ? 'wink' : 'happy'}
                   blink={wink ? 0 : blinkAt(f, FPS, 23)}
                   quarks={0.28}
+                  talk={HELLO && t >= HELLO.start && t < HELLO.end ? mouthAt(HELLO, t) : undefined}
                 />
               </g>
               <circle cx={BUBBLE.x} cy={BUBBLE.y} r={BUBBLE.r} fill="none" stroke={C.cream} strokeWidth={4} />
             </g>
           </g>
         ) : null}
+        {HELLO ? <SpeechBubble line={HELLO} t={t} x={SAY.x} y={SAY.y} to={{x: BUBBLE.x - 0.5 * BUBBLE.r, y: BUBBLE.y - 0.88 * BUBBLE.r}} /> : null}
       </svg>
 
       {t < ty ? <Pill at={cueF('payoff.water', 'payoff') + 14} x={540} y={1335} text="Water · H₂O" color={C.blue} target={{x: O_POS.x, y: O_POS.y + 140}} out={cueF('payoff.you', 'payoff') - 8} /> : null}

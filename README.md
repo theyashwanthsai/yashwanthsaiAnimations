@@ -1,27 +1,29 @@
 # yashwanthsaiAnimations
 
-Four Claude skills for making explainer videos entirely in code, and a sample film made with them. Everything is built with Remotion, SVG and three.js. There are no image or video models, and a film costs $0 in generation fees.
+Five Claude skills for making explainer videos entirely in code, and a sample film made with them. Everything is built with Remotion, SVG and three.js. There are no image or video models, and a film costs $0 in generation fees.
 
 <p align="center">
-  <img src="docs/early-universe/frames/hook.jpg" width="240" alt="Hook: a person made of atoms, with 13.8 billion years old" />
-  <img src="docs/early-universe/frames/cmb.jpg" width="240" alt="3D cutaway of the cosmic microwave background with Earth at the center" />
-  <img src="docs/early-universe/frames/end.jpg" width="240" alt="Ending: the hydrogen in a person glows, title The oldest part of you" />
+  <img src="docs/early-universe/frames/hook.jpg" width="200" alt="Hook: a person made of atoms, with 13.8 billion years old" />
+  <img src="docs/early-universe/frames/nope.jpg" width="200" alt="The proton sidesteps a falling nucleus and says Nope! Nope! Nope! in a speech bubble" />
+  <img src="docs/early-universe/frames/cmb.jpg" width="200" alt="3D cutaway of the cosmic microwave background with Earth at the center" />
+  <img src="docs/early-universe/frames/end.jpg" width="200" alt="Ending: the hydrogen in a person glows, title The oldest part of you" />
 </p>
 
-The sample film is **"The oldest part of you"**. It is a 67-second vertical explainer about the early universe that follows one proton from the first microsecond to a drop of water inside you. Download it from the [latest release](https://github.com/siddharthprakash1/yashwanthsaiAnimations/releases/latest).
+The sample film is **"The oldest part of you"**. It is a 79-second vertical explainer about the early universe. A British narrator follows one proton from the first microsecond to a drop of water inside you, and the proton talks back in its own voice. Download it from the [latest release](https://github.com/siddharthprakash1/yashwanthsaiAnimations/releases/latest).
 
 ## The skills
 
-Each skill is a folder in [`skills/`](skills) and works on its own. Install one, two or all four.
+Each skill is a folder in [`skills/`](skills) and works on its own. Install one, two or all five.
 
 | Skill | Use it for |
 |---|---|
 | [`explainer-studio`](skills/explainer-studio/SKILL.md) | The pipeline, with a tool for each step:<br>• brief → script → voice → timeline → build → stills QA → sound → render → master<br>• motion written as numbers (springs, easing, holds)<br>• local voiceover, synthesized score and SFX, motion and loudness QA<br>• templates for the brief, script, beats and score |
+| [`voiceover`](skills/voiceover/SKILL.md) | Free local narration for any video, with phrase timings as JSON and SRT:<br>• a different voice per line, and character voices by pitch<br>• mouth curves for talking characters, and comic pauses<br>• no API key: Kokoro-82M runs on your CPU |
 | [`flat-cosmos-explainer`](skills/flat-cosmos-explainer/SKILL.md) | The flat-vector science look made popular by channels like Kurzgesagt: indigo space, mascots, pill labels, cutaways, color as temperature |
 | [`editorial-explainer`](skills/editorial-explainer/SKILL.md) | The editorial look made popular by channels like Vox: maps, photo cards, highlighted text, big sourced numbers, dashed circles |
 | [`story-short-3d`](skills/story-short-3d/SKILL.md) | The narrated 3D short made popular by channels like Zack D. Films: one strange premise, stylized three.js shots, cutaways, phrase captions |
 
-A style skill on its own gives Claude the look, the motion rules and five core pipeline rules. Add `explainer-studio` for the whole pipeline: the voice, a timeline built from it, the sound, and QA reported as numbers.
+A style skill on its own gives Claude the look, the motion rules and five core pipeline rules. Add `explainer-studio` for the whole pipeline: the voice, a timeline built from it, the sound, and QA reported as numbers. Use `voiceover` on its own to narrate any video, made with these skills or not.
 
 These skills are original write-ups of each *format*. They are not affiliated with, and do not reuse anything from, those channels. See [docs/SOURCES.md](docs/SOURCES.md) for what was studied and credited.
 
@@ -36,7 +38,7 @@ Every skill is its own plugin in this repo's marketplace. In Claude Code, run:
 /plugin install explainer-studio@explainer-skills
 ```
 
-Install `flat-cosmos-explainer`, `editorial-explainer` or `story-short-3d` the same way. In a terminal, the same commands are `claude plugin marketplace add …` and `claude plugin install …`. To get updates, run `/plugin marketplace update explainer-skills`.
+Install `voiceover`, `flat-cosmos-explainer`, `editorial-explainer` or `story-short-3d` the same way. In a terminal, the same commands are `claude plugin marketplace add …` and `claude plugin install …`. To get updates, run `/plugin marketplace update explainer-skills`.
 
 ### Claude Code, by copying a folder
 
@@ -57,11 +59,11 @@ Each skill is a plain `SKILL.md` with a short YAML header, so agents that read s
 
 ## What the tools need
 
-`explainer-studio`'s tools run on your own machine:
+The tools in `explainer-studio` and `voiceover` run on your own machine:
 
 - **Node 18+ and ffmpeg** for the timeline, stills, QA and grain.
 - **Python 3.10+ with `numpy` and `soundfile`** for the score, SFX and master.
-- **For the voice**, also `kokoro-onnx` and `onnxruntime`, plus the Kokoro-82M model files (`kokoro-v1.0.onnx` and `voices-v1.0.bin`) from the kokoro-onnx releases. Put them in `~/tts-models/kokoro/` or point `$KOKORO_DIR` at them.
+- **For the voice**, which is all `voiceover` needs: Python with `kokoro-onnx`, `soundfile` and `numpy`, plus the Kokoro-82M model files `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Put them in `~/tts-models/kokoro/` or point `$KOKORO_DIR` at them.
 
 ## Make the sample film
 
@@ -73,7 +75,7 @@ npm run dev                      # Remotion Studio: preview and scrub the film
 The voice (`public/audio/vo.wav`), the timeline and the mastered mix are already in the repo. You only need the steps below after changing the script or the sound:
 
 ```bash
-# 1. narration + phrase timings (Kokoro-82M, local)
+# 1. the narrator and the proton's voice, phrase timings and mouth curves (Kokoro-82M, local)
 python skills/explainer-studio/scripts/voiceover.py docs/early-universe/script.json
 # 2. the master clock: scenes from the voice, cues and SFX hits from the film's beats
 node skills/explainer-studio/scripts/build-timeline.mjs --beats docs/early-universe/beats.mjs
@@ -96,24 +98,25 @@ ffmpeg -i out/early-universe-render.mp4 -i public/audio/mix.wav -map 0:v -map 1:
 node skills/explainer-studio/scripts/qa.mjs out/early-universe.mp4
 ```
 
-The second step puts the mastered mix straight onto the picture. That way Remotion's audio pass can't shift the loudness, and the color is tagged as standard BT.709 yuv420p. On an i7-11800H the full render takes about 1 min 40 s. The QA numbers for the released film, and what an independent review found and fixed, are in [NOTES.md](docs/early-universe/NOTES.md).
+The second step puts the mastered mix straight onto the picture. That way Remotion's audio pass can't shift the loudness, and the color is tagged as standard BT.709 yuv420p. On an i7-11800H the full render takes about 2 minutes. The QA numbers for the released film, and what an independent review found and fixed, are in [NOTES.md](docs/early-universe/NOTES.md).
 
 ## Layout
 
 ```
-skills/                  the four skills, one folder each (explainer-studio also holds scripts/ and templates/)
+skills/                  the five skills, one folder each (explainer-studio and voiceover also hold scripts/ and templates/)
 .claude-plugin/          marketplace.json: each skill as its own Claude Code plugin
+tools/check-skills.mjs   checks that every skill installs on its own (npm run lint runs it)
 docs/early-universe/     BRIEF.md, script.json, beats.mjs, score.py, NOTES.md (QA log), frames/
 docs/SOURCES.md          posts studied, what was not used, credits
 src/EarlyUniverse.tsx    the composition: sky -> matter layers -> scenes -> hero -> time stamp -> captions -> grain
 src/scenes/              one file per beat (Hook, Rewind, Inflation, Soup, Reactor, Plasma, CMB3D, FirstStars, Finale)
 src/layers/              continuous layers that span scenes (QuarkField, Plasma, Hero)
-src/components/          Background (color = temperature), Captions, TimeStamp, Labels, Art (mascot), Cosmos, Grain
-src/lib/                 easing helpers, and the screen zones that particles fade out of
+src/components/          Background (color = temperature), Captions, TimeStamp, Labels, Art (mascot), Speech (bubbles), Cosmos, Grain
+src/lib/                 easing helpers, text widths, and the screen zones that particles fade out of
 src/data/                vo.json and timeline.json: the master clock
 ```
 
-To add a skill, give it a folder in `skills/` and an entry in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
+To add a skill, give it a folder in `skills/` with a SKILL.md and a LICENSE, and an entry in `.claude-plugin/marketplace.json`. Then run `npm run lint` and `claude plugin validate .`.
 
 ## License
 

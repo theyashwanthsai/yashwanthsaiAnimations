@@ -7,6 +7,25 @@ export const VO = vo;
 export const FPS = timeline.fps;
 export const TOTAL_FRAMES = timeline.totalFrames;
 
+/** One voiceover line. Lines with a speaker are a character talking, with a mouth curve (0..1 per frame). */
+export type VoLine = {
+  scene: string;
+  speaker?: string;
+  text: string;
+  start: number;
+  end: number;
+  chunks: {text: string; start: number; end: number}[];
+  mouth?: number[];
+};
+export const LINES = vo.lines as VoLine[];
+
+/** How open a talking character's mouth is at time t, from its voice's loudness. */
+export const mouthAt = (line: VoLine, t: number) => {
+  const m = line.mouth;
+  if (!m || !m.length) return 0;
+  return m[Math.max(0, Math.min(m.length - 1, Math.floor((t - line.start) * FPS)))];
+};
+
 export type SceneId = (typeof timeline.scenes)[number]['id'];
 export type CueName = keyof typeof timeline.cues;
 

@@ -1,422 +1,623 @@
 {
- "voice": "af_heart",
- "speed": 1.05,
+ "voice": "bm_george",
+ "speed": 1.12,
  "sampleRate": 24000,
- "duration": 66.859,
+ "duration": 78.598,
  "lines": [
   {
    "scene": "hook",
    "text": "Most of the atoms in your body are 13.8 billion years old.",
    "start": 0.35,
-   "end": 4.382,
+   "end": 4.915,
    "chunks": [
     {
      "text": "Most of the atoms",
      "start": 0.35,
-     "end": 1.41
+     "end": 1.61
     },
     {
      "text": "in your body",
-     "start": 1.41,
-     "end": 2.01
+     "start": 1.61,
+     "end": 2.15
     },
     {
      "text": "are 13.8 billion",
-     "start": 2.01,
-     "end": 3.71
+     "start": 2.15,
+     "end": 4.131
     },
     {
      "text": "years old.",
-     "start": 3.71,
-     "end": 4.382
+     "start": 4.131,
+     "end": 4.915
     }
    ]
   },
   {
    "scene": "hook",
    "text": "Let me explain.",
-   "start": 4.602,
-   "end": 5.69,
+   "start": 5.135,
+   "end": 6.309,
    "chunks": [
     {
      "text": "Let me explain.",
-     "start": 4.602,
-     "end": 5.69
+     "start": 5.135,
+     "end": 6.309
     }
    ]
   },
   {
    "scene": "rewind",
    "text": "Rewind the universe, and everything squeezes together, hotter and hotter.",
-   "start": 6.24,
-   "end": 10.101,
+   "start": 6.859,
+   "end": 11.189,
    "chunks": [
     {
      "text": "Rewind the universe,",
-     "start": 6.24,
-     "end": 7.32
+     "start": 6.859,
+     "end": 8.189
     },
     {
      "text": "and everything",
-     "start": 7.32,
-     "end": 8.14
+     "start": 8.189,
+     "end": 8.989
     },
     {
      "text": "squeezes together,",
-     "start": 8.14,
-     "end": 9.06
+     "start": 8.989,
+     "end": 10.039
     },
     {
      "text": "hotter and hotter.",
-     "start": 9.06,
-     "end": 10.101
+     "start": 10.039,
+     "end": 11.189
     }
    ]
   },
   {
    "scene": "inflation",
    "text": "In the very first instant, space itself stretched a hundred trillion trillion times.",
-   "start": 10.651,
-   "end": 15.451,
+   "start": 11.739,
+   "end": 16.945,
    "chunks": [
     {
      "text": "In the very first instant,",
-     "start": 10.651,
-     "end": 12.141
+     "start": 11.739,
+     "end": 13.289
     },
     {
      "text": "space itself stretched",
-     "start": 12.141,
-     "end": 13.421
+     "start": 13.289,
+     "end": 14.819
     },
     {
      "text": "a hundred trillion",
-     "start": 13.421,
-     "end": 14.481
+     "start": 14.819,
+     "end": 15.909
     },
     {
      "text": "trillion times.",
-     "start": 14.481,
-     "end": 15.451
+     "start": 15.909,
+     "end": 16.945
     }
    ]
   },
   {
    "scene": "quarks",
    "text": "A millionth of a second later, the universe was a boiling soup of quarks.",
-   "start": 16.001,
-   "end": 19.799,
+   "start": 17.495,
+   "end": 21.825,
    "chunks": [
     {
      "text": "A millionth",
-     "start": 16.001,
-     "end": 16.451
+     "start": 17.495,
+     "end": 18.055
     },
     {
      "text": "of a second later,",
-     "start": 16.451,
-     "end": 17.591
+     "start": 18.055,
+     "end": 19.295
     },
     {
      "text": "the universe was",
-     "start": 17.591,
-     "end": 18.481
+     "start": 19.295,
+     "end": 20.125
     },
     {
      "text": "a boiling soup of quarks.",
-     "start": 18.481,
-     "end": 19.799
+     "start": 20.125,
+     "end": 21.825
     }
    ]
   },
   {
    "scene": "proton",
    "text": "They snapped together in threes, and our hero was born: a proton.",
-   "start": 20.349,
-   "end": 24.061,
+   "start": 22.375,
+   "end": 26.471,
    "chunks": [
     {
      "text": "They snapped together",
-     "start": 20.349,
-     "end": 21.309
+     "start": 22.375,
+     "end": 23.455
     },
     {
      "text": "in threes,",
-     "start": 21.309,
-     "end": 21.819
+     "start": 23.455,
+     "end": 24.105
     },
     {
      "text": "and our hero was born:",
-     "start": 21.819,
-     "end": 23.239
+     "start": 24.105,
+     "end": 25.605
     },
     {
      "text": "a proton.",
-     "start": 23.239,
-     "end": 24.061
+     "start": 25.605,
+     "end": 26.471
     }
+   ]
+  },
+  {
+   "scene": "proton",
+   "speaker": "proton",
+   "voice": "af_heart",
+   "text": "Hello, universe!",
+   "start": 26.691,
+   "end": 27.75,
+   "chunks": [
+    {
+     "text": "Hello, universe!",
+     "start": 26.691,
+     "end": 27.75
+    }
+   ],
+   "mouth": [
+    0.0,
+    0.0,
+    0.34,
+    0.65,
+    1.0,
+    0.84,
+    0.92,
+    0.99,
+    0.96,
+    0.95,
+    0.91,
+    0.73,
+    0.53,
+    0.39,
+    0.74,
+    1.0,
+    0.94,
+    0.98,
+    0.62,
+    0.17,
+    0.59,
+    0.49,
+    0.4,
+    0.39,
+    0.44,
+    0.53,
+    0.49,
+    0.46,
+    0.24,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "scene": "reactor",
    "text": "For a few minutes, the whole universe was a nuclear reactor, fusing protons and neutrons into helium.",
-   "start": 24.611,
-   "end": 30.499,
+   "start": 28.3,
+   "end": 34.529,
    "chunks": [
     {
      "text": "For a few minutes,",
-     "start": 24.611,
-     "end": 25.541
+     "start": 28.3,
+     "end": 29.2
     },
     {
      "text": "the whole universe",
-     "start": 25.541,
-     "end": 26.821
+     "start": 29.2,
+     "end": 30.48
     },
     {
      "text": "was a nuclear reactor,",
-     "start": 26.821,
-     "end": 27.961
+     "start": 30.48,
+     "end": 31.73
     },
     {
      "text": "fusing protons and neutrons",
-     "start": 27.961,
-     "end": 29.751
+     "start": 31.73,
+     "end": 33.71
     },
     {
      "text": "into helium.",
-     "start": 29.751,
-     "end": 30.499
+     "start": 33.71,
+     "end": 34.529
     }
    ]
   },
   {
    "scene": "reactor",
    "text": "Our proton dodged every collision.",
-   "start": 30.719,
-   "end": 32.724,
+   "start": 34.749,
+   "end": 37.117,
    "chunks": [
     {
      "text": "Our proton dodged",
-     "start": 30.719,
-     "end": 31.839
+     "start": 34.749,
+     "end": 36.099
     },
     {
      "text": "every collision.",
-     "start": 31.839,
-     "end": 32.724
+     "start": 36.099,
+     "end": 37.117
     }
+   ]
+  },
+  {
+   "scene": "reactor",
+   "speaker": "proton",
+   "voice": "af_heart",
+   "text": "Nope! Nope! Nope!",
+   "start": 37.337,
+   "end": 38.754,
+   "chunks": [
+    {
+     "text": "Nope!",
+     "start": 37.337,
+     "end": 37.817
+    },
+    {
+     "text": "Nope!",
+     "start": 37.817,
+     "end": 38.177
+    },
+    {
+     "text": "Nope!",
+     "start": 38.177,
+     "end": 38.754
+    }
+   ],
+   "mouth": [
+    0.0,
+    0.27,
+    0.59,
+    0.74,
+    0.96,
+    1.0,
+    1.0,
+    1.0,
+    0.98,
+    1.0,
+    0.98,
+    0.92,
+    0.57,
+    0.0,
+    0.0,
+    0.22,
+    0.0,
+    0.38,
+    0.76,
+    0.74,
+    0.84,
+    0.8,
+    0.77,
+    0.64,
+    0.0,
+    0.25,
+    0.24,
+    0.42,
+    0.66,
+    0.67,
+    0.8,
+    0.79,
+    0.73,
+    0.59,
+    0.51,
+    0.32,
+    0.0,
+    0.22,
+    0.21,
+    0.16,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "scene": "fog",
    "text": "Then came 380,000 years of fog.",
-   "start": 33.274,
-   "end": 36.239,
+   "start": 39.304,
+   "end": 42.867,
    "chunks": [
     {
      "text": "Then came",
-     "start": 33.274,
-     "end": 33.834
+     "start": 39.304,
+     "end": 39.914
     },
     {
      "text": "380,000 years",
-     "start": 33.834,
-     "end": 35.834
+     "start": 39.914,
+     "end": 42.454
     },
     {
      "text": "of fog.",
-     "start": 35.834,
-     "end": 36.239
+     "start": 42.454,
+     "end": 42.867
     }
    ]
   },
   {
    "scene": "fog",
    "text": "Light couldn't travel. It kept bouncing off loose electrons.",
-   "start": 36.459,
-   "end": 39.851,
+   "start": 43.087,
+   "end": 46.564,
    "chunks": [
     {
      "text": "Light couldn't travel.",
-     "start": 36.459,
-     "end": 37.829
+     "start": 43.087,
+     "end": 44.367
     },
     {
      "text": "It kept bouncing",
-     "start": 37.829,
-     "end": 38.759
+     "start": 44.367,
+     "end": 45.467
     },
     {
      "text": "off loose electrons.",
-     "start": 38.759,
-     "end": 39.851
+     "start": 45.467,
+     "end": 46.564
     }
    ]
   },
   {
    "scene": "atom",
    "text": "Until things cooled enough for our proton to catch one, and become an atom.",
-   "start": 40.401,
-   "end": 44.497,
+   "start": 47.114,
+   "end": 51.445,
    "chunks": [
     {
      "text": "Until things cooled enough",
-     "start": 40.401,
-     "end": 41.781
+     "start": 47.114,
+     "end": 48.484
     },
     {
      "text": "for our proton",
-     "start": 41.781,
-     "end": 42.821
+     "start": 48.484,
+     "end": 49.674
     },
     {
      "text": "to catch one,",
-     "start": 42.821,
-     "end": 43.491
+     "start": 49.674,
+     "end": 50.214
     },
     {
      "text": "and become an atom.",
-     "start": 43.491,
-     "end": 44.497
+     "start": 50.214,
+     "end": 51.445
     }
+   ]
+  },
+  {
+   "scene": "atom",
+   "speaker": "proton",
+   "voice": "af_heart",
+   "text": "Finally!",
+   "start": 51.665,
+   "end": 52.4,
+   "chunks": [
+    {
+     "text": "Finally!",
+     "start": 51.665,
+     "end": 52.4
+    }
+   ],
+   "mouth": [
+    0.0,
+    0.24,
+    0.34,
+    0.28,
+    1.0,
+    0.88,
+    0.9,
+    0.95,
+    1.0,
+    0.96,
+    0.71,
+    0.6,
+    0.56,
+    0.5,
+    0.49,
+    0.52,
+    0.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "scene": "light",
    "text": "The fog cleared, and light finally broke free.",
-   "start": 45.047,
-   "end": 47.565,
+   "start": 52.95,
+   "end": 55.809,
    "chunks": [
     {
      "text": "The fog cleared,",
-     "start": 45.047,
-     "end": 46.027
+     "start": 52.95,
+     "end": 54.0
     },
     {
      "text": "and light",
-     "start": 46.027,
-     "end": 46.387
+     "start": 54.0,
+     "end": 54.51
     },
     {
      "text": "finally broke free.",
-     "start": 46.387,
-     "end": 47.565
+     "start": 54.51,
+     "end": 55.809
     }
    ]
   },
   {
    "scene": "cmb",
    "text": "That light still fills the sky today, stretched into faint microwaves.",
-   "start": 48.115,
-   "end": 51.997,
+   "start": 56.359,
+   "end": 60.647,
    "chunks": [
     {
      "text": "That light",
-     "start": 48.115,
-     "end": 48.645
+     "start": 56.359,
+     "end": 56.899
     },
     {
      "text": "still fills the sky today,",
-     "start": 48.645,
-     "end": 50.125
+     "start": 56.899,
+     "end": 58.579
     },
     {
      "text": "stretched into",
-     "start": 50.125,
-     "end": 50.635
+     "start": 58.579,
+     "end": 59.409
     },
     {
      "text": "faint microwaves.",
-     "start": 50.635,
-     "end": 51.997
+     "start": 59.409,
+     "end": 60.647
     }
    ]
   },
   {
    "scene": "stars",
    "text": "About 100 million dark years later, gravity lit the first stars.",
-   "start": 52.547,
-   "end": 56.345,
+   "start": 61.197,
+   "end": 65.421,
    "chunks": [
     {
      "text": "About 100 million",
-     "start": 52.547,
-     "end": 53.867
+     "start": 61.197,
+     "end": 62.627
     },
     {
      "text": "dark years later,",
-     "start": 53.867,
-     "end": 54.707
+     "start": 62.627,
+     "end": 63.527
     },
     {
      "text": "gravity lit",
-     "start": 54.707,
-     "end": 55.357
+     "start": 63.527,
+     "end": 64.347
     },
     {
      "text": "the first stars.",
-     "start": 55.357,
-     "end": 56.345
+     "start": 64.347,
+     "end": 65.421
     }
    ]
   },
   {
    "scene": "payoff",
    "text": "And our proton?",
-   "start": 56.895,
-   "end": 57.961,
+   "start": 65.971,
+   "end": 67.08,
    "chunks": [
     {
      "text": "And our proton?",
-     "start": 56.895,
-     "end": 57.961
+     "start": 65.971,
+     "end": 67.08
     }
    ]
   },
   {
    "scene": "payoff",
    "text": "13.8 billion years later, it's in a drop of water, inside you.",
-   "start": 58.181,
-   "end": 62.512,
+   "start": 67.3,
+   "end": 72.186,
    "chunks": [
     {
      "text": "13.8 billion years later,",
-     "start": 58.181,
-     "end": 60.511
+     "start": 67.3,
+     "end": 69.85
     },
     {
      "text": "it's in a drop of water,",
-     "start": 60.511,
-     "end": 61.761
+     "start": 69.85,
+     "end": 71.25
     },
     {
      "text": "inside you.",
-     "start": 61.761,
-     "end": 62.512
+     "start": 71.25,
+     "end": 72.186
     }
+   ]
+  },
+  {
+   "scene": "payoff",
+   "speaker": "proton",
+   "voice": "af_heart",
+   "text": "Hello, you!",
+   "start": 72.786,
+   "end": 73.611,
+   "chunks": [
+    {
+     "text": "Hello, you!",
+     "start": 72.786,
+     "end": 73.611
+    }
+   ],
+   "mouth": [
+    0.16,
+    0.45,
+    0.61,
+    1.0,
+    0.83,
+    0.97,
+    1.0,
+    0.98,
+    0.92,
+    0.72,
+    0.48,
+    0.45,
+    0.62,
+    0.8,
+    0.69,
+    0.49,
+    0.43,
+    0.43,
+    0.43,
+    0.19,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
    ]
   },
   {
    "scene": "end",
    "text": "So part of you is almost as old as time.",
-   "start": 63.062,
-   "end": 65.259,
+   "start": 74.161,
+   "end": 76.998,
    "chunks": [
     {
      "text": "So part of you",
-     "start": 63.062,
-     "end": 63.882
+     "start": 74.161,
+     "end": 75.181
     },
     {
      "text": "is almost as old",
-     "start": 63.882,
-     "end": 64.762
+     "start": 75.181,
+     "end": 76.391
     },
     {
      "text": "as time.",
-     "start": 64.762,
-     "end": 65.259
+     "start": 76.391,
+     "end": 76.998
     }
    ]
   }
