@@ -11,7 +11,7 @@ Ten Claude skills for making explainer videos entirely in code, and a sample fil
 
 The sample film is **"The oldest part of you"**. It is a 79-second vertical explainer about the early universe. A British narrator follows one proton from the first microsecond to a drop of water inside you, and the proton talks back in its own voice. Download it from the [latest release](https://github.com/siddharthprakash1/yashwanthsaiAnimations/releases/latest).
 
-The latest release also has four 29-second **style samples**. Three tell the same short story with the same voice, one in each of the flat-cosmos, editorial and 3D story looks, and the fourth plays all three side by side. Their code is in [`src/samples/`](src/samples), which Studio shows in the `StyleSamples` folder. Their brief, rebuild commands and QA notes are in [`docs/style-samples/`](docs/style-samples).
+There are also eight 29-second **style samples**, one for each style skill. They tell the same short story with the same voice, so the looks can be compared directly: flat cosmos, editorial, 3D story, map, whiteboard, kinetic type, math and stick figure. The latest release has the first three, plus a video that plays them side by side. Render the other five from Studio. Their code is in [`src/samples/`](src/samples), which Studio shows in the `StyleSamples` folder. Their brief, rebuild commands and QA notes are in [`docs/style-samples/`](docs/style-samples).
 
 ## The skills
 
@@ -123,7 +123,7 @@ src/scenes/              one file per beat (Hook, Rewind, Inflation, Soup, React
 src/layers/              continuous layers that span scenes (QuarkField, Plasma, Hero)
 src/components/          Background (color = temperature), Captions, TimeStamp, Labels, Art (mascot), Speech (bubbles), Cosmos, Grain
 src/lib/                 easing helpers, text widths, and the screen zones that particles fade out of
-src/samples/             the style samples: one story in three looks (src/data/samples/ holds their clocks)
+src/samples/             the style samples: one story in eight looks (src/data/samples/ holds their clocks)
 src/data/                vo.json and timeline.json: the master clock
 ```
 
