@@ -5,19 +5,21 @@ import {Chip} from '../components/Labels';
 import {useSceneFrame} from '../components/Scene';
 import {ci, EASE_OUT, springAt} from '../lib/anim';
 import {C, SANS, SERIF} from '../theme';
-import {cueF, FPS} from '../timeline';
+import {cueF, FPS, scene, TL} from '../timeline';
 
 // INFLATION — "In the very first instant, space itself stretched a hundred trillion trillion times."
 // The grid IS space (a purposeful grid): its spacing grows exponentially; specks of noise become seeds.
 const CXI = 540;
 const CYI = 820;
 const ZEROS = '100,000,000,000,000,000,000,000,000';
+// The zeros type out group by group with the words: "a hundred trillion" = 100,000,000,000,000, then "trillion"
+// adds four more groups. Each group appears one frame before its tick (ticks: docs/early-universe/beats.mjs).
+const GROUP_AT = TL.sfx.filter((s) => s.type === 'tick').map((s) => s.time - 1 / FPS);
 
 export const Inflation: React.FC = () => {
   const f = useSceneFrame();
   const st = cueF('inflation.stretch', 'inflation');
   const num = cueF('inflation.number', 'inflation');
-  const zeros = cueF('inflation.zeros', 'inflation');
 
   // exponential stretch: spacing 9 px -> ~900 px over 26 frames (x100 on screen standing in for x10^26)
   const p = ci(f, [st, st + 26], [0, 1], EASE_OUT);
@@ -32,7 +34,8 @@ export const Inflation: React.FC = () => {
   }
   const seedPulse = 1 + 0.06 * Math.sin(f * 0.3);
   const numIn = springAt(f, num, FPS, 0.8, 18);
-  const nZeros = Math.floor(ci(f, [zeros, zeros + 26], [0, ZEROS.length]));
+  const groups = GROUP_AT.filter((g) => scene('inflation').start + f / FPS >= g).length;
+  const shown = groups === 0 ? 0 : 3 + (groups - 1) * 4; // "100", then ",000" per group
   const gridOpacity = ci(f, [num - 6, num + 10], [0.55, 0.22]);
 
   return (
@@ -103,10 +106,12 @@ export const Inflation: React.FC = () => {
               letterSpacing: '0.01em',
               color: C.ink,
               fontVariantNumeric: 'tabular-nums',
+              opacity: ci(f, [num, num + 8], [0, 1]),
             }}
           >
-            ×{ZEROS.slice(0, Math.max(1, nZeros))}
-            <span style={{opacity: 0}}>{ZEROS.slice(Math.max(1, nZeros))}</span>
+            ×{ZEROS.slice(0, shown)}
+            {/* the rest of the number waits as a ghost, so its full length reads from the first frame */}
+            <span style={{opacity: 0.2}}>{ZEROS.slice(shown)}</span>
           </div>
         </>
       ) : null}

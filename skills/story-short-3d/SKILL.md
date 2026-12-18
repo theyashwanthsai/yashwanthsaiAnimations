@@ -1,13 +1,20 @@
 ---
 name: story-short-3d
-description: Vertical 3D story short, in the narrated "strange premise + cutaway" format that channels like Zack D. Films made popular, built in code with three.js through @remotion/three ($0, no AI image or video models). One narrator, one odd premise, stylized 3D shots, cross-section cutaways and phrase-by-phrase captions. Use for "what happens if", "this man did X" and how-it-works shorts. Load explainer-studio first for the pipeline.
+description: Vertical 3D story short, in the narrated "strange premise + cutaway" format that channels like Zack D. Films made popular, built in code with three.js through @remotion/three ($0, no AI image or video models). One narrator, one odd premise, stylized 3D shots, cross-section cutaways and phrase-by-phrase captions. Use for "what happens if", "this man did X" and how-it-works shorts. Works alone; pairs with explainer-studio for the voice, timeline, sound and QA pipeline.
+license: MIT
 ---
 
 # 3D story short
 
 What the format does well: **story first**. A strange, specific premise ("He flooded his own basement on purpose") turns into a 45–75 s story with a twist. Stylized 3D makes it feel real enough to care about. Cutaways show the hidden mechanism, such as the water pushing back behind the wall.
 
-Load `explainer-studio` first for the brief, voice, timeline, QA and export. This skill covers format, 3D and captions.
+This skill covers format, 3D and captions. The rest of the film (brief, voice, timeline, sound, QA and export) is in the `explainer-studio` skill. If you don't have it, keep its five core rules:
+
+1. The first spoken line is the hook: a bold, true claim. The last line pays it off.
+2. Time scenes, labels and sounds from the voiceover's phrase timings, never by hand.
+3. Each sound lands 1 frame after its picture event.
+4. Every pose is a pure function of the frame: seeded random, no `Math.random()`, no CSS transitions.
+5. On vertical 1080×1920, captions stay in the band at y ≈ 1440–1580, and scene graphics stay out of it.
 
 ## Format, in numbers
 
@@ -20,7 +27,7 @@ Load `explainer-studio` first for the brief, voice, timeline, QA and export. Thi
 
 - White Inter 800 at 64–72 px, centered, 1–2 lines, 16–24 characters a line.
 - No box. Legibility comes from an 8–10 px dark stroke (`paint-order: stroke fill`) and a 0 4 0 shadow at 35 % black. No glow.
-- **Phrase by phrase,** in sync with the voiceover: each chunk of 2–6 words pops in with scale 0.92 → 1.0 over 4 frames, exactly at its phrase start from `src/timeline.json`.
+- **Phrase by phrase,** in sync with the voiceover: each chunk of 2–6 words pops in with scale 0.92 → 1.0 over 4 frames, exactly at its phrase start from the voiceover's phrase timings (explainer-studio writes them to `src/data/vo.json`).
 - Sit in the caption band at y ≈ 1440–1580 on 1080×1920. Keep scene graphics out of it.
 - Optionally color one keyword per chunk `#FFD166`, such as a number or a name. Don't do karaoke on every word.
 
@@ -52,7 +59,7 @@ PAYOFF    (last 3 s) one line that closes the loop with the first line
 
 ## Cost note
 
-The kit in the original tweet says it makes about $2.60 a video with AI-generated images. This skill shows the $0 code-only route: three.js geometry and procedural textures, a local voice (Kokoro) and a synthesized score.
+Paid kits for this format quote about $2.60 a video for AI-generated images. This skill shows the $0 code-only route: three.js geometry and procedural textures, a local voice (Kokoro) and a synthesized score.
 
 ## Checklist
 

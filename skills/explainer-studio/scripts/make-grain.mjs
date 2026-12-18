@@ -1,11 +1,12 @@
-// Writes 8 seeded film-grain tiles (256x256 grayscale PNG) to public/grain/ — no image libraries needed.
+// Writes 8 seeded film-grain tiles (256x256 grayscale PNG) for a Remotion project. No image libraries needed.
+// Usage, from your project's root: node <skill>/scripts/make-grain.mjs [--out public/grain]
+// Then overlay them at about 7% with mix-blend-mode overlay, swapping tiles every 2 frames.
 import {mkdirSync, writeFileSync} from 'node:fs';
-import {dirname, join} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {join, resolve} from 'node:path';
 import {crc32, deflateSync} from 'node:zlib';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'public', 'grain');
+const at = process.argv.indexOf('--out');
+const OUT = resolve(at >= 0 && process.argv[at + 1] ? process.argv[at + 1] : 'public/grain');
 mkdirSync(OUT, {recursive: true});
 
 const N = 256;
@@ -47,4 +48,4 @@ for (let t = 0; t < 8; t++) {
   ]);
   writeFileSync(join(OUT, `g${t}.png`), png);
 }
-console.log('grain tiles written to public/grain');
+console.log(`grain tiles written to ${OUT}`);

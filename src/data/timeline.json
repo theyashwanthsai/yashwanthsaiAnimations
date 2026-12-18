@@ -104,6 +104,7 @@
   "hook.yearsOld": 3.71,
   "hook.dive": 4.802,
   "rewind.go": 6.24,
+  "rewind.melt": 9.06,
   "rewind.flash": 10.101,
   "inflation.stretch": 12.241,
   "inflation.number": 13.421,
@@ -224,6 +225,36 @@
   },
   {
    "type": "tick",
+   "time": 13.654,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 13.804,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 13.954,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 14.104,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 14.254,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "tick",
    "time": 14.514,
    "gain": 0.35,
    "pan": 0
@@ -243,36 +274,6 @@
   {
    "type": "tick",
    "time": 14.724,
-   "gain": 0.35,
-   "pan": 0
-  },
-  {
-   "type": "tick",
-   "time": 14.794,
-   "gain": 0.35,
-   "pan": 0
-  },
-  {
-   "type": "tick",
-   "time": 14.864,
-   "gain": 0.35,
-   "pan": 0
-  },
-  {
-   "type": "tick",
-   "time": 14.934,
-   "gain": 0.35,
-   "pan": 0
-  },
-  {
-   "type": "tick",
-   "time": 15.004,
-   "gain": 0.35,
-   "pan": 0
-  },
-  {
-   "type": "tick",
-   "time": 15.074,
    "gain": 0.35,
    "pan": 0
   },

@@ -76,7 +76,7 @@ export const EarlyUniverse: React.FC = () => {
       <TimeStamp />
       <Captions />
       <Grain />
-      {/* one mastered track (voice + score + SFX, -14 LUFS), built by scripts/synth_audio.py from the same timeline */}
+      {/* one mastered track (voice + score + SFX, -14 LUFS), built by explainer-studio's synth_audio.py and docs/early-universe/score.py from the same timeline */}
       <Audio name="Mix" src={staticFile('audio/mix.wav')} />
     </AbsoluteFill>
   );

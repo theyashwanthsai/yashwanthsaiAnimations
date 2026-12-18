@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, random, staticFile, useCurrentFrame} from 'remotion';
 
-// Film grain: 8 pre-rendered tiles (scripts/make-grain.mjs), swapped every 2 frames, 7% overlay.
+// Film grain: 8 pre-rendered tiles (skills/explainer-studio/scripts/make-grain.mjs), swapped every 2 frames, 7% overlay.
 // Tiled with <Img> (not a CSS background) so the renderer waits for every tile to load.
 const TILE = 320;
 const COLS = Math.ceil(1080 / TILE) + 1;

@@ -1,0 +1,52 @@
+{
+  "name": "explainer-skills",
+  "owner": {
+    "name": "yashwanthsaiAnimations contributors"
+  },
+  "metadata": {
+    "description": "Skills for making explainer videos in code (Remotion, SVG, three.js): one pipeline skill and three style skills. Install any of them on its own.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "explainer-studio",
+      "source": "./skills/explainer-studio",
+      "strict": false,
+      "skills": ["./"],
+      "version": "1.0.0",
+      "description": "The pipeline for coded explainer videos: brief, hook, timing from a local voiceover, motion written as numbers, a synthesized score, stills and motion QA, export. Bundles the tools for each step.",
+      "license": "MIT",
+      "keywords": ["remotion", "video", "explainer", "voiceover", "qa"]
+    },
+    {
+      "name": "flat-cosmos-explainer",
+      "source": "./skills/flat-cosmos-explainer",
+      "strict": false,
+      "skills": ["./"],
+      "version": "1.0.0",
+      "description": "Flat-vector science explainer look in code: deep indigo space, glowing light sources, original mascots, pill labels, cutaways, color as temperature.",
+      "license": "MIT",
+      "keywords": ["remotion", "svg", "science", "explainer", "animation"]
+    },
+    {
+      "name": "editorial-explainer",
+      "source": "./skills/editorial-explainer",
+      "strict": false,
+      "skills": ["./"],
+      "version": "1.0.0",
+      "description": "Editorial explainer look in code: maps with pinned labels, photo cards, word-by-word highlights, big sourced numbers, dashed circles, paper grain.",
+      "license": "MIT",
+      "keywords": ["remotion", "maps", "news", "explainer", "data"]
+    },
+    {
+      "name": "story-short-3d",
+      "source": "./skills/story-short-3d",
+      "strict": false,
+      "skills": ["./"],
+      "version": "1.0.0",
+      "description": "Vertical 3D story shorts in three.js through @remotion/three: one odd premise, stylized shots, cross-section cutaways, phrase-by-phrase captions.",
+      "license": "MIT",
+      "keywords": ["remotion", "three.js", "3d", "shorts", "captions"]
+    }
+  ]
+}

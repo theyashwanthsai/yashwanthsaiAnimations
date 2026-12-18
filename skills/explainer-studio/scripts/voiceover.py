@@ -1,20 +1,24 @@
 """Local voiceover + caption timings with Kokoro-82M (Apache-2.0). No API key, no cloud.
 
-Usage (any Python with kokoro-onnx, onnxruntime, soundfile, numpy):
-  python -I scripts/voiceover.py docs/early-universe/script.json
+Usage, from your project's root (any Python with kokoro-onnx, onnxruntime, soundfile, numpy):
+  python <skill>/scripts/voiceover.py docs/<film>/script.json [--audio public/audio/vo.wav] [--json src/data/vo.json]
 
 Reads the film script (lines -> caption chunks, optional "say" text for pronunciation),
 synthesizes one natural sentence per line, then times every caption chunk inside the
 line: a phoneme-weighted estimate, snapped to the quietest 10 ms window nearby.
 
-Writes
+Writes (paths relative to where you run it)
   public/audio/vo.wav        24 kHz mono, with pre-roll, gaps and tail baked in
   src/data/vo.json           { duration, lines: [{scene, start, end, chunks: [{text, start, end}]}] }
+
+Script format: {"voice", "speed", "lang", "preRoll", "lineGap", "sceneGap", "tail",
+  "lines": [{"scene": "hook", "chunks": ["caption phrase", ...], "say": [optional spoken form per chunk]}]}
 
 Model files: ~/tts-models/kokoro/{kokoro-v1.0.onnx, voices-v1.0.bin}
 (override with KOKORO_DIR). Voice grades: af_heart is the strongest Kokoro voice;
 bm_george / am_michael for a male narrator.
 """
+import argparse
 import json
 import os
 import pathlib
@@ -25,7 +29,6 @@ import onnxruntime as ort
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODEL_DIR = pathlib.Path(os.environ.get("KOKORO_DIR", pathlib.Path.home() / "tts-models" / "kokoro"))
 SR = 24000
 HOP = int(0.010 * SR)  # 10 ms analysis hop
@@ -67,7 +70,12 @@ def snap_to_quiet(env: np.ndarray, t_est: float, window: float = 0.16) -> float:
 
 
 def main() -> None:
-    script_path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "docs" / "early-universe" / "script.json")
+    ap = argparse.ArgumentParser(description="Local voiceover + caption timings with Kokoro-82M.")
+    ap.add_argument("script", help="the film script, for example docs/<film>/script.json")
+    ap.add_argument("--audio", default="public/audio/vo.wav", help="where to write the voice (24 kHz mono WAV)")
+    ap.add_argument("--json", default="src/data/vo.json", help="where to write the line and phrase timings")
+    args = ap.parse_args()
+    script_path = pathlib.Path(args.script)
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
     voice, speed, lang = cfg.get("voice", "af_heart"), float(cfg.get("speed", 1.0)), cfg.get("lang", "en-us")
     k = load_kokoro()
@@ -120,12 +128,13 @@ def main() -> None:
     peak = float(np.abs(vo).max())
     if peak > 0:
         vo = vo * (0.89 / peak)  # -1 dBFS peak; loudness is mastered later
-    (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True)
-    (ROOT / "src" / "data").mkdir(parents=True, exist_ok=True)
-    sf.write(ROOT / "public" / "audio" / "vo.wav", vo, SR, subtype="PCM_16")
+    audio_out, json_out = pathlib.Path(args.audio), pathlib.Path(args.json)
+    audio_out.parent.mkdir(parents=True, exist_ok=True)
+    json_out.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(audio_out, vo, SR, subtype="PCM_16")
     meta = {"voice": voice, "speed": speed, "sampleRate": SR, "duration": round(t, 3), "lines": out_lines}
-    (ROOT / "src" / "data" / "vo.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    print(f"vo.wav {t:.2f}s, {len(out_lines)} lines", file=sys.stderr)
+    json_out.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    print(f"{audio_out} {t:.2f}s, {len(out_lines)} lines; timings in {json_out}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -4,15 +4,19 @@ A log of what QA found and what changed. Every check is reported as a number.
 
 ## Pipeline as run
 
-1. **Script.** `script.json` has 17 lines in 13 scenes. Spoken forms (`say`) are used where the caption differs, for example "13.8" is spoken as "thirteen point eight".
+All tools are in [`skills/explainer-studio/scripts/`](../../skills/explainer-studio/scripts). This film's own inputs are in this folder.
+
+1. **Script.** [`script.json`](script.json) has 17 lines in 13 scenes. Spoken forms (`say`) are used where the caption differs, for example "13.8" is spoken as "thirteen point eight".
 2. **Voice.** `voiceover.py` runs Kokoro-82M with `af_heart` at speed 1.05, on CPU, in about 21 s. The take is 66.86 s.
    - Kokoro returns no word timings, so the 56 caption phrases are timed from their phoneme counts and snapped to the quietest 10 ms within ±0.16 s.
-3. **Timeline.** `build-timeline.mjs` turns those times into 2006 frames, 13 scenes, 38 cues and 84 SFX hits. Each SFX hit lands one frame after its picture event.
+3. **Timeline.** `build-timeline.mjs` reads the film's beats from [`beats.mjs`](beats.mjs) and turns the voice timings into 2006 frames, 13 scenes, 39 cues and 84 SFX hits. Each SFX hit lands one frame after its picture event.
 4. **Build.** There are 9 scene files and 3 continuous layers. The proton, the quark soup and the fog keep living across cuts. One 3D scene uses `@remotion/three`.
 5. **Stills QA.** `stills.mjs` rendered 41 stills in about 25 s, then a second targeted round of 16 stills.
-6. **Sound.** `synth_audio.py` synthesizes the score and SFX from the timeline in about 18 s, then mixes and masters them.
+6. **Sound.** `synth_audio.py` plays the film's own arrangement from [`score.py`](score.py) and the SFX from the timeline in about 18 s, then mixes and masters them.
 7. **Render.** The render takes about 1 min 40 s at 8× concurrency with `--gl=angle`. ffmpeg then lays the mastered mix onto the picture and converts it to yuv420p BT.709.
-8. **Motion QA.** `qa.mjs` checks freezes, motion per scene and loudness on the final AAC.
+8. **Motion QA.** `qa.mjs` checks freezes, motion per scene and per cut, and loudness on the final AAC.
+
+When the tools moved from this repo's `scripts/` into the skill, the voice, the phrase timings, the timeline, the grain tiles and the mix all came out byte-identical to the versions made before the move.
 
 ## Stills round 1: what was wrong, and the fix
 
@@ -36,35 +40,56 @@ A log of what QA found and what changed. Every check is reported as a number.
 | Sustained SFX ("cool", "stretch") rendered as solid blocks in the waveform: same peak as a click, much louder. | Gains 0.5 → 0.28 and 0.6 → 0.32. |
 | Remotion wrote full-range `yuvj420p` tagged BT.601. | ffmpeg converts it to TV-range yuv420p BT.709 and tags it. |
 
+## Review round: a separate reviewer
+
+A fresh agent that hadn't built the film reviewed the render and tried to break each shot. It found no high-severity problems and ten smaller ones. Each was confirmed on extracted frames before it was fixed, and each fix was checked on stills at the exact moment (36 stills).
+
+| Found | Fix |
+|---|---|
+| "The fog cleared": the photon web stayed busy as the fog lifted, so the moment light goes free didn't read. | The scattering trails fade over 0.2 s at the clearing, and the freed photons fly straight on from where they were. The light scene's median motion fell from 1.79 to 1.33. |
+| The LIGHT pointer crossed the hero, and the Electron pointer ran across half the frame. | The labelled photon travels in the left column. The Electron pill points at the electron nearest to it. |
+| Galaxies were on screen while the clock already read minutes and seconds. | The rewind clock counts linearly from 13.8 billion years to the galaxy era (400 million years), then logarithmically. The galaxies melt into gas as "hotter and hotter" begins, at 65 million years. |
+| A galaxy, warp streaks and a quark drew over the time stamp. | A shared zones module (`src/lib/zones.ts`) fades any particle, streak or galaxy as it nears the stamp box or the caption band. |
+| Photon and warp streaks crossed the caption band. | Each streak fades by its worst clearance along its whole length. |
+| Inflation showed a lone "×1", and the full number didn't hold long enough to read. | The zeros arrive in groups locked to the ticks, with the rest of the number shown as faint placeholders. The full number holds for about a second. |
+| The stamp jumped from "today" back to "100 million years". | The stamp steps aside during the CMB scene, which is seen from today's Earth, and returns at the first stars reading "100 million years". |
+| The hero's face ghosted over Earth in the CMB cutaway. | The hero fades out 0.25 s before the cut instead of across it. |
+| The hero wore its electron ring in the molecule shot but not in the callout. | Ringless in both. |
+| A two-line caption: "fusing protons and / neutrons". | Every phrase fits on one line. The size shrinks to fit 880 px, from estimated Inter 800 glyph widths, with no layout measuring at render time. |
+| (sound, found by `qa.mjs`) After the rebuild, the AAC encode lifted the true peak to −1.7 dBTP, over the −2 limit. | The limiter's ceiling moved from −2.6 to −3.3 dBFS: −2.5 dBTP after AAC, still −14.1 LUFS. |
+
+Accepted as is: at 9.7 s the stamp is mid-way through its ink change (grey on orange) for a few frames, as it was before.
+
 ## Final QA (out/early-universe.mp4)
 
-`node scripts/qa.mjs out/early-universe.mp4`:
+`node skills/explainer-studio/scripts/qa.mjs out/early-universe.mp4`:
 
 | Check | Result |
 |---|---|
-| Format | H.264 High, yuv420p, TV range, BT.709, 30 fps, 2006 frames, 66.87 s. AAC LC, 48 kHz, 258 kbps. faststart. 54.6 MB. |
+| Format | H.264 High, yuv420p, TV range, BT.709, 30 fps, 2006 frames, 66.87 s. AAC LC, 48 kHz, 259 kbps. faststart. 53.4 MB. |
 | Freezes ≥ 0.4 s | none |
-| Loudness after AAC | −14.1 LUFS integrated, LRA 1.8 LU, true peak −2.1 dBTP |
-| Hook → rewind seam | max change 3.7 (was 12.6 before the dive fix) |
-| Planned spikes | the rewind flash, 21.4 at 10.10 s. The zoom into the atom, the pull-back and the star ignitions show as bumps of 3.7–6.4. |
+| Loudness after AAC | −14.1 LUFS integrated, LRA 1.8 LU, true peak −2.5 dBTP |
+| Hook → rewind seam | max change 2.9 (12.6 before the dive fix, 3.7 before the review round) |
+| Other seams | all 6.6 or less, except the planned flash into inflation |
+| Planned spikes | the rewind flash, 21.5 at 10.10 s. The zoom into the atom, the pull-back and the star ignitions show as bumps of 3.7–6.6. |
 
 The motion column is the mean change in luma between frames, on a scale of 0 to 255.
 
 | Scene | Median | Quietest second | Note |
 |---|---|---|---|
 | hook | 0.20 | 0.14 | twinkle and a slow push |
-| rewind | 1.78 | 1.18 | |
+| rewind | 1.82 | 0.94 | |
 | inflation | 0.31 | 0.24 | the frame is bright, so its changes are small in luma |
-| quarks | 1.29 | 1.18 | |
-| proton | 1.23 | 0.99 | |
+| quarks | 1.27 | 1.16 | |
+| proton | 1.22 | 0.98 | |
 | reactor | 0.74 | 0.63 | |
-| fog | 0.70 | 0.47 | |
+| fog | 0.69 | 0.47 | |
 | atom | 0.82 | 0.76 | |
-| light | 1.79 | 1.63 | |
-| cmb | 0.86 | 0.60 | |
-| stars | 0.54 | 0.14 | was 0.06 before the drift fix |
-| payoff | 1.15 | 0.23 | |
-| end | 0.20 | 0.15 | twinkle, push, the wink |
+| light | 1.33 | 1.10 | calmer on purpose: 1.79 before the review round |
+| cmb | 0.87 | 0.60 | |
+| stars | 0.54 | 0.14 | 0.06 before the drift fix |
+| payoff | 1.09 | 0.23 | |
+| end | 0.19 | 0.14 | twinkle, push, the wink |
 
 ## Known limits
 

@@ -1,34 +1,29 @@
-"""Score + SFX for the early-universe explainer, synthesized from the master timeline (numpy only).
+"""Audio kit for coded explainers (explainer-studio skill): synthesis primitives, a 24-sound SFX bank, a simple
+chord-pad score, and the mix + master chain. numpy + soundfile only; ffmpeg on PATH for loudness and resampling.
 
-Everything is placed from src/data/timeline.json, the same clock the picture uses, so sound can never
-drift from picture. Writes 48 kHz stereo stems and a pre-master mix:
-    public/audio/music.wav   score (ducked under the voice)
-    public/audio/sfx.wav     hits, one frame after their picture events
-    public/audio/mix_raw.wav voice + music + sfx, balanced but not loudness-normalized
-    public/audio/mix.wav     the master: -14 LUFS integrated, -2.6 dBFS sample-peak ceiling
-                             (true peak is checked here, and again on the final AAC)
-
-Usage: ~/reel-venv/Scripts/python.exe -I scripts/synth_audio.py
+Use it through synth_audio.py (next to this file), or import it in your own score:
+    import audio_kit as k
+    mus = np.zeros(n); k.place(mus, k.pad("I", 0.0, 4.0, 1.6, 0.9, seed=1), 0.0)
 """
-import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 
-ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
-TL = json.loads((ROOT / "src/data/timeline.json").read_text(encoding="utf8"))
-DUR = TL["duration"]
-N = int(DUR * SR) + SR // 2
-SC = {s["id"]: s for s in TL["scenes"]}
-Q = TL["cues"]
-AUDIO = ROOT / "public/audio"
 
 
+def load_timeline(path):
+    """timeline.json -> (timeline dict, sample count with a half-second tail)"""
+    import json
+
+    tl = json.loads(Path(path).read_text(encoding="utf8"))
+    return tl, int(tl["duration"] * SR) + SR // 2
+
+
+# ------------------------------------------------------------------ PRIMITIVES
 def mtof(m):
     return 440.0 * 2 ** ((m - 69) / 12)
 
@@ -206,10 +201,11 @@ def sfx_make(kind, i):
     raise ValueError(f"unknown sfx {kind}")
 
 
-def build_sfx():
-    L, R = np.zeros(N), np.zeros(N)
+def build_sfx(tl, n):
+    """every SFX hit in tl["sfx"], peak-normalized, then its own gain and constant-power pan"""
+    L, R = np.zeros(n), np.zeros(n)
     count = {}
-    for h in TL["sfx"]:
+    for h in tl["sfx"]:
         k = count.get(h["type"], 0)
         count[h["type"]] = k + 1
         x = sfx_make(h["type"], k)
@@ -281,93 +277,33 @@ def sub(buf, chord, t0, t1, level):
     place(buf, tone(mtof(root - 12), dur) * ramp(n, 0.4, 0.6) * level, t0)
 
 
-def build_music():
-    mus = np.zeros(N)
-    S = lambda i: SC[i]["start"]  # noqa: E731
-    E = lambda i: SC[i]["end"]  # noqa: E731
 
-    # hook: warm, curious
-    mus_add = [
-        ("I", 0.0, 2.9, 2.0, 0.9),
-        ("vi", 2.9, S("rewind"), 2.0, 0.9),
-        ("Vsus", S("rewind"), Q["rewind.flash"], 1.5, 0.8),
-        ("IV", Q["inflation.stretch"] + 0.2, E("inflation") - 1.6, 1.3, 1.0),
-        ("I", E("inflation") - 1.6, S("quarks"), 1.4, 0.9),
-        ("vi", S("quarks"), S("proton"), 1.6, 0.85),
-        ("V", S("proton"), Q["proton.born"], 1.6, 0.85),
-        ("I", Q["proton.born"], S("reactor"), 1.3, 1.0),
-    ]
-    rs, re_ = S("reactor"), E("reactor")
-    q = (re_ - rs) / 4
-    for k, c in enumerate(("vi", "IV", "I", "V")):
-        mus_add.append((c, rs + k * q, rs + (k + 1) * q, 1.5, 0.85))
-    mus_add += [
-        ("vi", S("fog"), E("fog"), 2.8, 0.8),
-        ("IV", S("atom"), Q["atom.catch"], 2.3, 0.8),
-        ("I", Q["atom.catch"], Q["light.clear"], 1.8, 0.9),
-        ("I", Q["light.clear"], S("cmb"), 1.0, 1.0),
-        ("vi", S("cmb"), Q["cmb.stretch"], 1.8, 0.8),
-        ("IV", Q["cmb.stretch"], S("stars"), 2.0, 0.75),
-        ("drone", S("stars"), Q["stars.ignite"], 2.6, 0.7),
-        ("I", Q["stars.ignite"], S("payoff"), 1.3, 0.95),
-    ]
-    ps, pe = S("payoff"), S("end")
-    q = (pe - ps) / 4
-    for k, c in enumerate(("IV", "I", "V", "vi")):
-        mus_add.append((c, ps + k * q, ps + (k + 1) * q, 1.6, 0.9))
-    mus_add += [("IV", S("end"), Q["end.title"] - 0.4, 1.6, 0.95), ("I", Q["end.title"] - 0.4, DUR - 1.6, 1.5, 1.0)]
-
-    for k, (c, t0, t1, b, lvl) in enumerate(mus_add):
-        rel = 3.0 if k == len(mus_add) - 1 else 1.4
-        place(mus, pad(c, t0, t1, b, lvl, 50 + k, rel=rel), t0 - 0.3)
-        if c != "drone":
-            sub(mus, c, t0, t1, 0.16 * lvl)
-
-    # rhythm and arps where the story has energy
-    plucks(mus, "I", 0.6, 2.9, 0.5, 0.10, 300)
-    plucks(mus, "vi", 2.9, S("rewind") - 0.2, 0.5, 0.10, 320)
-    plucks(mus, "vi", S("quarks") + 0.2, S("proton"), 0.19, 0.07, 340)
-    plucks(mus, "V", S("proton"), Q["proton.born"] - 0.2, 0.19, 0.07, 360)
-    plucks(mus, "I", Q["proton.born"] + 0.2, S("reactor"), 0.19, 0.07, 380)
-    for k, c in enumerate(("vi", "IV", "I", "V")):
-        plucks(mus, c, rs + k * (re_ - rs) / 4, rs + (k + 1) * (re_ - rs) / 4, 0.25, 0.07, 400 + 20 * k)
-    plucks(mus, "I", Q["light.clear"] + 0.3, S("cmb") + 1.0, 0.36, 0.09, 500, up=24)
-    plucks(mus, "I", Q["stars.ignite"] + 0.4, S("payoff"), 0.36, 0.08, 520, up=12)
-    for k, c in enumerate(("IV", "I", "V", "vi")):
-        plucks(mus, c, ps + k * (pe - ps) / 4, ps + (k + 1) * (pe - ps) / 4, 0.33, 0.08, 600 + 20 * k)
-    plucks(mus, "IV", S("end"), Q["end.title"] - 0.4, 0.33, 0.08, 700)
-    plucks(mus, "I", Q["end.title"] - 0.4, DUR - 1.8, 0.45, 0.08, 720)
-
-    # reactor pulse: soft kick on the beat, tick off the beat
-    t, k = rs + 0.25, 0
-    while t < re_ - 0.3:
-        n = int(0.3 * SR)
-        place(mus, 0.5 * tone(glide(95, 42, 0.3), 0.3, 900 + k) * decay(n, 0.09), t)
-        place(mus, 0.05 * (noise(int(0.04 * SR), 950 + k) - lp(noise(int(0.04 * SR), 950 + k), 3)) * decay(int(0.04 * SR), 0.01), t + 0.25)
-        t += 0.5
-        k += 1
-
-    # rewind riser into the flash; one beat of silence before the boom
-    rd = Q["rewind.flash"] - S("rewind") - 0.3
-    n = int(rd * SR)
-    u = np.linspace(0, 1, n)
-    riser = 0.4 * lp(noise(n, 77), 6) * u ** 2.5 + 0.25 * tone(glide(110, 880, rd), rd, 78) * u ** 2
-    place(mus, riser * ramp(n, 0.3, 0.02), S("rewind") + 0.3)
-    a, b = int(Q["rewind.flash"] * SR), int((Q["inflation.stretch"] - 0.02) * SR)
-    if b > a:
-        mus[a:b] *= np.linspace(1, 0, b - a) ** 3
-
+def default_score(tl, n, chords=("I", "vi", "IV", "V")):
+    """A gentle score that follows the scenes: one pad chord per scene (cycling I-vi-IV-V), a sub and soft plucks,
+    resolving to I under the last scene. Write your own build_music(kit, tl, n) for anything more."""
+    mus = np.zeros(n)
+    scenes = tl["scenes"]
+    for k, s in enumerate(scenes):
+        last = k == len(scenes) - 1
+        c = "I" if last else chords[k % len(chords)]
+        t0, t1 = s["start"], (tl["duration"] - 1.6 if last else s["end"])
+        place(mus, pad(c, t0, t1, 1.6, 0.9, 50 + k, rel=3.0 if last else 1.4), max(0.0, t0 - 0.3))
+        sub(mus, c, t0, t1, 0.14)
+        plucks(mus, c, t0 + 0.2, t1, 0.5, 0.07, 300 + 20 * k)
     return mus
 
 
-def vo_48k():
-    tmp = AUDIO / "_vo48.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(AUDIO / "vo.wav"), "-af", "highpass=f=70,acompressor=threshold=0.25:ratio=3:attack=6:release=180:knee=3,aresample=48000:resampler=soxr", "-ac", "1", str(tmp)], check=True)
+# ------------------------------------------------------------------ MIX + MASTER
+def vo_48k(vo_path, n):
+    """the voice: high-passed, gently compressed (3:1 above -12 dBFS), resampled to 48 kHz with soxr"""
+    vo_path = Path(vo_path)
+    tmp = vo_path.with_name("_vo48.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vo_path), "-af", "highpass=f=70,acompressor=threshold=0.25:ratio=3:attack=6:release=180:knee=3,aresample=48000:resampler=soxr", "-ac", "1", str(tmp)], check=True)
     x, sr = sf.read(tmp, dtype="float64")
     tmp.unlink()
     assert sr == SR
-    out = np.zeros(N)
-    out[: min(N, len(x))] = x[:N]
+    out = np.zeros(n)
+    out[: min(n, len(x))] = x[:n]
     return out
 
 
@@ -404,9 +340,9 @@ def limit(x, ceiling, win=0.004):
     return x * np.minimum(g, need)[:, None]
 
 
-def master(mix, target=-14.0, ceiling_db=-2.6):
+def master(mix, out, target=-14.0, ceiling_db=-3.3):
     """loudness to the target with a sample-peak ceiling; true peak is checked here and again after AAC"""
-    out = AUDIO / "mix.wav"
+    out = Path(out)
     g = 1.0
     level = None
     for _ in range(4):
@@ -421,33 +357,29 @@ def master(mix, target=-14.0, ceiling_db=-2.6):
     print(f"master: {level:.2f} LUFS, true peak {tp[-1] if tp else '?'} dBTP, gain {20 * np.log10(g):+.1f} dB -> {out.name}")
 
 
-def main():
-    vo = vo_48k()
-    print("sfx ...", flush=True)
-    sfx = build_sfx()
-    print("music ...", flush=True)
-    mono = build_music()
+
+def mix_and_master(vo, mono, sfx, audio_dir, target=-14.0, ceiling_db=-3.3, music_under=15.0, dur=None):
+    """Haas-widen and duck the score, set it music_under LU below the voice by measured loudness, mix voice, music and
+    SFX (SFX about 7 dB under the voice), then master to the target loudness. Writes music.wav, sfx.wav, mix_raw.wav, mix.wav."""
+    audio_dir = Path(audio_dir)
+    dur = dur if dur is not None else len(vo) / SR
     # light stereo width for the score: a 12 ms Haas offset on the right channel, mixed in at 35%
     d = int(0.012 * SR)
     right = mono.copy()
     right[d:] = 0.65 * mono[d:] + 0.35 * mono[:-d]
     music = np.stack([mono, right], 1) * duck_curve(vo)[:, None]
 
-    # balance by measured loudness: music 15 LU under the voice
-    sf.write(AUDIO / "music.wav", music / (np.max(np.abs(music)) + 1e-9) * 0.5, SR, subtype="FLOAT")
-    sf.write(AUDIO / "sfx.wav", sfx, SR, subtype="FLOAT")
-    sf.write(AUDIO / "_vo_c.wav", vo, SR, subtype="FLOAT")
-    vo_l = lufs(AUDIO / "_vo_c.wav")
-    (AUDIO / "_vo_c.wav").unlink()
-    mu_l = lufs(AUDIO / "music.wav")
-    music_n = music / (np.max(np.abs(music)) + 1e-9) * 0.5 * 10 ** ((vo_l - 15 - mu_l) / 20)
-    sf.write(AUDIO / "music.wav", music_n, SR, subtype="FLOAT")
+    # balance by measured loudness: music `music_under` LU under the voice
+    sf.write(audio_dir / "music.wav", music / (np.max(np.abs(music)) + 1e-9) * 0.5, SR, subtype="FLOAT")
+    sf.write(audio_dir / "sfx.wav", sfx, SR, subtype="FLOAT")
+    sf.write(audio_dir / "_vo_c.wav", vo, SR, subtype="FLOAT")
+    vo_l = lufs(audio_dir / "_vo_c.wav")
+    (audio_dir / "_vo_c.wav").unlink()
+    mu_l = lufs(audio_dir / "music.wav")
+    music_n = music / (np.max(np.abs(music)) + 1e-9) * 0.5 * 10 ** ((vo_l - music_under - mu_l) / 20)
+    sf.write(audio_dir / "music.wav", music_n, SR, subtype="FLOAT")
     mix = np.stack([vo, vo], 1) * 0.92 + music_n + sfx * 0.45
     mix /= max(1.0, np.max(np.abs(mix)) / 0.95)
-    sf.write(AUDIO / "mix_raw.wav", mix, SR, subtype="FLOAT")
-    print(f"voice {vo_l:.1f} LUFS, music stem was {mu_l:.1f} -> {vo_l - 15:.1f} LUFS; wrote music/sfx/mix_raw ({DUR:.2f} s)")
-    master(mix)
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    sf.write(audio_dir / "mix_raw.wav", mix, SR, subtype="FLOAT")
+    print(f"voice {vo_l:.1f} LUFS, music stem was {mu_l:.1f} -> {vo_l - music_under:.1f} LUFS; wrote music/sfx/mix_raw ({dur:.2f} s)")
+    master(mix, audio_dir / "mix.wav", target, ceiling_db)

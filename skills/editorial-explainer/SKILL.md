@@ -1,13 +1,20 @@
 ---
 name: editorial-explainer
-description: Editorial explainer look, in the format that channels like Vox made popular, built in code (Remotion, $0 in AI generations). Maps with pinned labels and route arcs, photo cards, word-by-word text with highlight boxes, big sourced numbers, dashed circles and paper grain. Use for news, economics, history, geopolitics and any argument built on numbers. Load explainer-studio first for the pipeline.
+description: Editorial explainer look, in the format that channels like Vox made popular, built in code (Remotion, $0 in AI generations). Maps with pinned labels and route arcs, photo cards, word-by-word text with highlight boxes, big sourced numbers, dashed circles and paper grain. Use for news, economics, history, geopolitics and any argument built on numbers. Works alone; pairs with explainer-studio for the voice, timeline, sound and QA pipeline.
+license: MIT
 ---
 
 # Editorial explainer
 
 What the format does well: it makes an **argument**. Each scene puts one claim on screen, proves it with a number, a map or a document, and cites where it came from. It feels trustworthy because it shows its sources.
 
-Load `explainer-studio` first for the brief, voice, timeline, QA and export. This skill covers the look and the moves.
+This skill covers the look and the moves. The rest of the film (brief, voice, timeline, sound, QA and export) is in the `explainer-studio` skill. If you don't have it, keep its five core rules:
+
+1. The first spoken line is the hook: a bold, true claim. The last line pays it off.
+2. Time scenes, labels and sounds from the voiceover's phrase timings, never by hand.
+3. Each sound lands 1 frame after its picture event.
+4. Every pose is a pure function of the frame: seeded random, no `Math.random()`, no CSS transitions.
+5. On vertical 1080×1920, captions stay in the band at y ≈ 1440–1580, and scene graphics stay out of it.
 
 ## The look, in numbers
 
@@ -38,13 +45,13 @@ Load `explainer-studio` first for the brief, voice, timeline, QA and export. Thi
 ## Writing for the format
 
 - Every scene is **claim → evidence → implication**.
-- Every number on screen has a source chip, and the same source appears in `docs/<film>/BRIEF.md`.
+- Every number on screen has a source chip, and the same source is in the film's fact sheet.
 - Prefer comparisons to raw numbers: "18 % of global GDP" beats "$10 trillion" alone. Show both.
 - Hold text for 0.3 s per word + 0.5 s at least. Viewers are reading.
 
 ## Remotion recipes
 
-- Word timing: get it from the voiceover phrase timings in `src/timeline.json`. Don't estimate it by hand.
+- Word timing: take it from the voiceover's phrase timings (explainer-studio writes them to `src/data/vo.json`; any TTS or transcript with timestamps works). Don't estimate it by hand.
 - Count-ups: `Math.round(interpolate(frame, [0, 24], [0, value], {easing: Easing.bezier(0.16, 1, 0.3, 1), extrapolateRight: 'clamp'}))`, formatted with `Intl.NumberFormat`.
 - Dashed circle: an SVG `<ellipse>` with `pathLength={1}`, `strokeDasharray` set to segments that add up to 1, and `strokeDashoffset` from 1 to 0.
 - Map labels: absolutely positioned boxes at projected coordinates. Keep them inside the safe area.

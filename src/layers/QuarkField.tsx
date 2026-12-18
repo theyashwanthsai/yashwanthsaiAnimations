@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
 import {Ball} from '../components/Art';
 import {ci} from '../lib/anim';
+import {stampClear} from '../lib/zones';
 import {TL} from '../timeline';
 
 // The quark-gluon soup, continuous across the QUARKS and PROTON scenes.
@@ -52,7 +53,7 @@ export const QuarkField: React.FC = () => {
           // keep the caption band clean
           const band = ci(y, [1330, 1400], [1, 0]);
           const thin = ci(t, [birth, end], [1, i % 2 === 0 ? 0.25 : 0.9]);
-          return <Ball key={i} x={x} y={y} r={q.r} color={q.col} opacity={band * thin * 0.95} />;
+          return <Ball key={i} x={x} y={y} r={q.r} color={q.col} opacity={band * thin * 0.95 * stampClear(x, y)} />;
         })}
       </svg>
     </AbsoluteFill>

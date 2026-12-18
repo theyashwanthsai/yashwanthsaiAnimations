@@ -1,13 +1,20 @@
 ---
 name: flat-cosmos-explainer
-description: Flat-vector science explainer look, in the format that channels like Kurzgesagt made popular, built 100% in code (Remotion + SVG, $0, no image or video models). Deep indigo space, glowing light sources, cute original mascots, pill labels, cutaway diagrams and color-as-temperature. Use for space, physics, biology, "what if" and scale videos. Load explainer-studio first for the pipeline.
+description: Flat-vector science explainer look, in the format that channels like Kurzgesagt made popular, built 100% in code (Remotion + SVG, $0, no image or video models). Deep indigo space, glowing light sources, cute original mascots, pill labels, cutaway diagrams and color-as-temperature. Use for space, physics, biology, "what if" and scale videos. Works alone; pairs with explainer-studio for the voice, timeline, sound and QA pipeline.
+license: MIT
 ---
 
 # Flat-cosmos explainer
 
 What the format does well: it makes huge or invisible ideas, like black holes, cells and the first second of time, feel **friendly, tactile and beautiful**. Viewers stay for the art and the charm, and they understand because every shape means something.
 
-Load `explainer-studio` first for the brief, voice, timeline, QA and export. This skill covers only the look and the motion.
+This skill covers the look and the motion. The rest of the film (brief, voice, timeline, sound, QA and export) is in the `explainer-studio` skill. If you don't have it, keep its five core rules:
+
+1. The first spoken line is the hook: a bold, true claim. The last line pays it off.
+2. Time scenes, labels and sounds from the voiceover's phrase timings, never by hand.
+3. Each sound lands 1 frame after its picture event.
+4. Every pose is a pure function of the frame: seeded random, no `Math.random()`, no CSS transitions.
+5. On vertical 1080×1920, captions stay in the band at y ≈ 1440–1580, and scene graphics stay out of it.
 
 ## The look, in numbers
 
@@ -31,7 +38,7 @@ Load `explainer-studio` first for the brief, voice, timeline, QA and export. Thi
 - Flat fills plus **one** shading layer. The shadow side is a crescent clipped to the object, 25–35 % darker. The lit edge gets a 2–4 px rim in a lighter tint.
 - Use round geometry everywhere: circles, pills and rounded polygons. Sharp shards appear only for violence, like explosions and impacts.
 - **Glow only on things that emit light**, such as stars, plasma and photons: a radial gradient from the core color at 100 % to 0 % over 2–3× the radius. Never put a glow on text.
-- Grain: a 512 px noise tile at 5–8 % opacity with `mix-blend-mode: overlay`, cycled every 2 frames. It takes the sterile vector edge off.
+- Grain: a 256–512 px noise tile at 5–8 % opacity with `mix-blend-mode: overlay`, swapped every 2 frames. It takes the sterile vector edge off.
 - Depth: 3 parallax layers (far at 0.3×, mid at 0.6×, near at 1.0× camera speed). Far layers are desaturated and closer to the background color.
 
 **Color as meaning.** Pick one variable and let the palette follow it for the whole film: temperature (white → yellow → orange → red → indigo), danger, or time. It turns color into information.
@@ -64,7 +71,7 @@ Load `explainer-studio` first for the brief, voice, timeline, QA and export. Thi
 - Organic jitter: `noise2D('seed', i * 0.3, frame * 0.02)` from `@remotion/noise`.
 - Glow: `<radialGradient>` with stop opacity 1 → 0. It's cheaper than CSS blur filters at 1080×1920.
 - Fog or nebula: 5–8 large ellipses with blurred radial gradients, drifting at different speeds.
-- Grain: pre-render 8 noise PNG tiles into `public/grain/` and swap them with `Math.floor(frame / 2) % 8`.
+- Grain: pre-render 8 seeded grayscale noise tiles into `public/grain/` (explainer-studio's `make-grain.mjs` writes them, or use any noise PNG). Tile them across the frame with `<Img>`, swap them with `Math.floor(frame / 2) % 8`, and shift each swap by a seeded offset so no pattern sits still. Use `<Img>` tiles, not a CSS `background-image`, so Remotion waits for them to load.
 
 ## Checklist
 

@@ -14,7 +14,7 @@ export const Fog: React.FC = () => {
   const lightAt = cueF('fog.light', 'fog');
   const elAt = cueF('fog.electrons', 'fog');
   const ph = photonPos(2, abs);
-  const el = electronPos(20, abs);
+  const el = electronPos(18, abs); // the electron nearest its label, so the pointer stays short
   return (
     <AbsoluteFill>
       <Chip at={cueF('fog.count', 'fog') + 6} x={540} y={420} text="The universe is opaque" bg={C.ink} fg={C.cream} size={24} />

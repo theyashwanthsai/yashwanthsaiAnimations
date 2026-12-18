@@ -43,7 +43,8 @@ export const Hero: React.FC = () => {
   const end = S('light').end;
   if (t < snap - 0.5 || t > end + 0.5) return null;
 
-  const opacity = ci(t, [end - 0.15, end + 0.3], [1, 0]);
+  // out before the cut: the CMB scene's Earth fades in at the same spot, and a ghosted face would read as the proton turning into Earth
+  const opacity = ci(t, [end - 0.55, end - 0.25], [1, 0]);
 
   // --- phase A: three quarks snap together (each spring timed so its first contact = its "snap" sound)
   const quarkStart = [0, 1, 2].map((i) => snap + 0.05 + 0.12 * i);

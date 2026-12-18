@@ -5,6 +5,7 @@ import {BUST_ATOMS, Bust, DIVE_ATOM, Starfield} from '../components/Cosmos';
 import {Pill} from '../components/Labels';
 import {useSceneFrame} from '../components/Scene';
 import {bob, ci, EASE_IO, EASE_OUT, lerp, springZ} from '../lib/anim';
+import {lineClear} from '../lib/zones';
 import {C, SERIF_ITALIC} from '../theme';
 import {CueName, cueF, FPS, scene, TL} from '../timeline';
 
@@ -137,7 +138,7 @@ export const Finale: React.FC = () => {
                 const y1 = HERO0.y + Math.sin(s.a) * d;
                 const x2 = HERO0.x + Math.cos(s.a) * Math.max(150, d - L);
                 const y2 = HERO0.y + Math.sin(s.a) * Math.max(150, d - L);
-                const op = sp * ci(d, [150, 280], [0, 1]) * ci(y1, [1330, 1410], [1, 0]);
+                const op = sp * ci(d, [150, 280], [0, 1]) * ci(y1, [1330, 1410], [1, 0]) * lineClear(x1, y1, x2, y2);
                 return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={s.col} strokeWidth={s.w} strokeLinecap="round" opacity={op * 0.8} />;
               })
             : null}
@@ -238,7 +239,6 @@ export const Finale: React.FC = () => {
                   mood={wink ? 'wink' : 'happy'}
                   blink={wink ? 0 : blinkAt(f, FPS, 23)}
                   quarks={0.28}
-                  electron={{phase: phase * 0.8, show: 1, tilt: -18}}
                 />
               </g>
               <circle cx={BUBBLE.x} cy={BUBBLE.y} r={BUBBLE.r} fill="none" stroke={C.cream} strokeWidth={4} />

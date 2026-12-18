@@ -4,6 +4,7 @@ import {AbsoluteFill, interpolateColors, random, useCurrentFrame} from 'remotion
 import {Ball, Glow} from '../components/Art';
 import {ci, EASE_OUT} from '../lib/anim';
 import {C} from '../theme';
+import {lineClear} from '../lib/zones';
 import {TL} from '../timeline';
 import {HX, HY} from './Hero';
 
@@ -61,12 +62,15 @@ const PH_N = 7;
 const SEG = 9; // frames per bounce
 const WAY = new Array(PH_N).fill(0).map((_, p) =>
   new Array(60).fill(0).map((__, k) => {
+    // photon 2 carries the "Light" label in the fog scene: its first bounces stay in the left column,
+    // so the label's pointer never crosses our hero
+    const labelled = p === 2 && k < 10;
     let x = 0;
     let y = 0;
     let j = 0;
     do {
-      x = 120 + random(`wx${p}-${k}-${j}`) * 840;
-      y = 400 + random(`wy${p}-${k}-${j}`) * 900;
+      x = 120 + random(`wx${p}-${k}-${j}`) * (labelled ? 260 : 840);
+      y = (labelled ? 560 : 400) + random(`wy${p}-${k}-${j}`) * (labelled ? 560 : 900);
       j++;
     } while (Math.hypot(x - HX, y - HY) < 230 && j < 60);
     return {x, y};
@@ -104,7 +108,8 @@ export const Plasma: React.FC = () => {
     interpolateColors(cool, [0, 1], ['#B04A9A', '#3E1A5A']),
   ];
   const layerOut = ci(t, [T1 - 0.2, T1 + 0.3], [1, 0]);
-  const freed = t >= freeT;
+  const clearF = Math.round(clearT * FPSL);
+  const scatter = ci(t, [clearT, clearT + 0.2], [1, 0]);
 
   return (
     <AbsoluteFill style={{opacity: layerOut}}>
@@ -133,11 +138,11 @@ export const Plasma: React.FC = () => {
           );
         })}
 
-        {/* scattering photons */}
-        {!freed
+        {/* scattering photons: they zigzag until the fog clears ("The fog cleared"), then the web of trails fades */}
+        {scatter > 0
           ? new Array(PH_N).fill(0).map((_, p) => {
               if (frame < photonStart(p)) return null;
-              const {x, y, k, u} = photonPos(p, frame);
+              const {x, y, k, u} = photonPos(p, Math.min(frame, clearF));
               const trail: string[] = [];
               for (let j = 3; j >= 1; j--) {
                 const w = WAY[p][Math.max(0, k - j + 1) % 60];
@@ -147,31 +152,42 @@ export const Plasma: React.FC = () => {
               const hit = WAY[p][k % 60];
               return (
                 <g key={`ph${p}`} opacity={ci(frame, [photonStart(p), photonStart(p) + 6], [0, 1])}>
-                  <polyline points={trail.join(' ')} fill="none" stroke={C.yellow} strokeWidth={4} opacity={0.45} strokeLinejoin="round" />
-                  <circle cx={hit.x} cy={hit.y} r={10 + 26 * u} fill="none" stroke={C.teal} strokeWidth={3 * (1 - u)} opacity={1 - u} />
-                  <Ball x={hit.x} y={hit.y} r={8} color="teal" opacity={1 - u * 0.7} />
-                  <Glow x={x} y={y} r={46} color="yellow" />
-                  <circle cx={x} cy={y} r={9} fill={C.cream} />
+                  <g opacity={scatter}>
+                    <polyline points={trail.join(' ')} fill="none" stroke={C.yellow} strokeWidth={4} opacity={0.45} strokeLinejoin="round" />
+                    <circle cx={hit.x} cy={hit.y} r={10 + 26 * u} fill="none" stroke={C.teal} strokeWidth={3 * (1 - u)} opacity={1 - u} />
+                    <Ball x={hit.x} y={hit.y} r={8} color="teal" opacity={1 - u * 0.7} />
+                  </g>
+                  {frame < clearF ? (
+                    <>
+                      <Glow x={x} y={y} r={46} color="yellow" />
+                      <circle cx={x} cy={y} r={9} fill={C.cream} />
+                    </>
+                  ) : null}
                 </g>
               );
             })
           : null}
 
-        {/* light breaks free: straight lines outward */}
-        {freed
-          ? [...new Array(PH_N).fill(0).map((_, p) => ({...photonPos(p, Math.round(freeT * FPSL)), d: 0})), ...FREE].map((ph, i) => {
-              const u = (t - freeT) * FPSL - ph.d;
+        {/* light breaks free: straight lines outward. The seven scattering photons go straight the moment the fog
+            clears; the rest of the light floods out on "broke free". Lines fade out of the stamp and caption zones. */}
+        {t >= clearT
+          ? [
+              ...new Array(PH_N).fill(0).map((_, p) => ({...photonPos(p, clearF), d: 0, t0: clearT, sp: 16, max: 150})),
+              ...FREE.map((ph) => ({...ph, t0: freeT, sp: 38, max: 220})),
+            ].map((ph, i) => {
+              const u = (t - ph.t0) * FPSL - ph.d;
               if (u < 0) return null;
               const dx = ph.x - HX;
               const dy = ph.y - HY;
               const dd = Math.hypot(dx, dy) || 1;
-              const sp = 38;
-              const hx = ph.x + (dx / dd) * u * sp;
-              const hy = ph.y + (dy / dd) * u * sp;
-              const tl = Math.min(u * sp, 220);
+              const hx = ph.x + (dx / dd) * u * ph.sp;
+              const hy = ph.y + (dy / dd) * u * ph.sp;
+              const tl = Math.min(u * ph.sp, ph.max);
+              const x1 = hx - (dx / dd) * tl;
+              const y1 = hy - (dy / dd) * tl;
               return (
-                <g key={`fr${i}`} opacity={ci(u, [0, 3], [0, 1])}>
-                  <line x1={hx - (dx / dd) * tl} y1={hy - (dy / dd) * tl} x2={hx} y2={hy} stroke={C.yellow} strokeWidth={5} strokeLinecap="round" opacity={0.75} />
+                <g key={`fr${i}`} opacity={ci(u, [0, 3], [0, 1]) * lineClear(x1, y1, hx, hy)}>
+                  <line x1={x1} y1={y1} x2={hx} y2={hy} stroke={C.yellow} strokeWidth={5} strokeLinecap="round" opacity={0.75} />
                   <circle cx={hx} cy={hy} r={7} fill={C.cream} />
                 </g>
               );

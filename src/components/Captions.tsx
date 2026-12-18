@@ -27,6 +27,18 @@ const CHUNKS: Chunk[] = (() => {
 const KEYWORDS = new Set(['proton', 'quarks', 'helium', 'electrons', 'atom', 'microwaves', 'stars', 'you', 'time']);
 const isKeyword = (w: string) => /\d/.test(w) || KEYWORDS.has(w.toLowerCase().replace(/[^a-z]/g, ''));
 
+// Every phrase on one line: estimated Inter 800 advance widths in em, rounded up so the estimate never
+// under-sizes. No layout measuring at render time, so every frame renders the same.
+const BASE = 66;
+const MAX_W = 880;
+const emWidth = (s: string) =>
+  [...s].reduce(
+    (a, ch) =>
+      a + (ch === ' ' ? 0.3 : /[.,:;!?'’]/.test(ch) ? 0.34 : /[0-9]/.test(ch) ? 0.66 : /[mwMW]/.test(ch) ? 0.9 : /[iljtfrI]/.test(ch) ? 0.42 : 0.62),
+    0,
+  );
+const fitSize = (s: string) => Math.min(BASE, Math.floor(MAX_W / emWidth(s)));
+
 const Word: React.FC<{w: string}> = ({w}) => (
   <span style={{color: isKeyword(w) ? C.yellow : '#FFFFFF'}}>{w} </span>
 );
@@ -57,8 +69,9 @@ export const Captions: React.FC = () => {
           style={{
             fontFamily: SANS,
             fontWeight: 800,
-            fontSize: 66,
+            fontSize: fitSize(active.text),
             lineHeight: 1.12,
+            whiteSpace: 'nowrap',
             letterSpacing: '-0.01em',
             textAlign: 'center',
             color: '#FFFFFF',

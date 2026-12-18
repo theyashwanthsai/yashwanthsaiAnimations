@@ -1,0 +1,19 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lang": "en-us",
+  "preRoll": 0.35,
+  "lineGap": 0.22,
+  "sceneGap": 0.55,
+  "tail": 1.5,
+  "lines": [
+    {"scene": "hook", "chunks": ["Every breath you take", "is older than the Sun."]},
+    {"scene": "hook", "chunks": ["Let me explain."]},
+    {"scene": "star", "chunks": ["The oxygen in it", "was forged inside a giant star", "that exploded", "before Earth existed."]},
+    {
+      "scene": "payoff",
+      "chunks": ["So every breath", "is star ash", "more than 4.6 billion years old."],
+      "say": ["So every breath", "is star ash", "more than four point six billion years old."]
+    }
+  ]
+}

@@ -3,11 +3,13 @@ import {AbsoluteFill, Easing, random} from 'remotion';
 import {Glow} from '../components/Art';
 import {useSceneFrame} from '../components/Scene';
 import {ci} from '../lib/anim';
+import {stampClear} from '../lib/zones';
 import {C} from '../theme';
 import {cueF, sceneLen} from '../timeline';
 
 // REWIND — "Rewind the universe, and everything squeezes together, hotter and hotter."
 // Motion metaphor: run expansion backwards. Galaxies rush to one point while the color heats to white.
+// On "hotter and hotter" (rewind.melt) the galaxies melt into hot gas: from there on, the clock is earlier than any galaxy.
 const N = 34;
 const GAL = new Array(N).fill(0).map((_, i) => {
   const a = random(`ga${i}`) * Math.PI * 2;
@@ -32,7 +34,7 @@ const colHex: Record<string, string> = {cream: C.cream, lilac: C.lilac, teal: C.
 const CXR = 540;
 const CYR = 840;
 
-const Galaxy: React.FC<{x: number; y: number; s: number; rot: number; col: string; spiral: boolean; heat: number}> = ({
+const Galaxy: React.FC<{x: number; y: number; s: number; rot: number; col: string; spiral: boolean; heat: number; melt: number}> = ({
   x,
   y,
   s,
@@ -40,20 +42,24 @@ const Galaxy: React.FC<{x: number; y: number; s: number; rot: number; col: strin
   col,
   spiral,
   heat,
+  melt,
 }) => {
   const c = heat > 0.6 ? C.cream : colHex[col];
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-      <circle r={46} fill="url(#gl-cream)" opacity={0.35 + heat * 0.4} />
-      {spiral ? (
-        <>
-          <path d="M -30 4 C -26 -16 2 -20 14 -8" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85} />
-          <path d="M 30 -4 C 26 16 -2 20 -14 8" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85} />
-        </>
-      ) : (
-        <ellipse rx={26} ry={12} fill={c} opacity={0.75} />
-      )}
-      <circle r={7} fill={C.cream} />
+      {/* the glow is the gas: it stays and swells while the shape (the stars of a spiral) melts away */}
+      <circle r={46 * (1 + 0.6 * melt)} fill="url(#gl-cream)" opacity={0.35 + heat * 0.4} />
+      <g opacity={1 - melt} transform={`scale(${1 + 0.5 * melt})`}>
+        {spiral ? (
+          <>
+            <path d="M -30 4 C -26 -16 2 -20 14 -8" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85} />
+            <path d="M 30 -4 C 26 16 -2 20 -14 8" stroke={c} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85} />
+          </>
+        ) : (
+          <ellipse rx={26} ry={12} fill={c} opacity={0.75} />
+        )}
+        <circle r={7} fill={C.cream} />
+      </g>
     </g>
   );
 };
@@ -63,6 +69,8 @@ export const Rewind: React.FC = () => {
   const len = sceneLen('rewind');
   const go = cueF('rewind.go', 'rewind');
   const flash = cueF('rewind.flash', 'rewind');
+  const meltF = cueF('rewind.melt', 'rewind');
+  const melt = ci(f, [meltF - 10, meltF + 4], [0, 1]);
   // squeeze factor: 1 -> 0, accelerating (the rewind speeds up as density rises)
   const sq = (fr: number) => 1 - ci(fr, [go - 6, flash], [0, 1], Easing.bezier(0.6, 0, 0.9, 0.55));
   const s = sq(f);
@@ -81,8 +89,8 @@ export const Rewind: React.FC = () => {
           const yp = CYR + Math.sin(st.a) * rp;
           return (
             <g key={i}>
-              <line x1={x} y1={y} x2={xp} y2={yp} stroke={C.cream} strokeWidth={st.s} opacity={0.5} strokeLinecap="round" />
-              <circle cx={x} cy={y} r={st.s} fill={C.cream} opacity={0.8} />
+              <line x1={x} y1={y} x2={xp} y2={yp} stroke={C.cream} strokeWidth={st.s} opacity={0.5 * stampClear(x, y)} strokeLinecap="round" />
+              <circle cx={x} cy={y} r={st.s} fill={C.cream} opacity={0.8 * stampClear(x, y)} />
             </g>
           );
         })}
@@ -94,9 +102,9 @@ export const Rewind: React.FC = () => {
           const xp = CXR + Math.cos(g.a) * rp;
           const yp = CYR + Math.sin(g.a) * rp;
           return (
-            <g key={i} opacity={ci(s, [0.03, 0.12], [0, 1])}>
-              <line x1={x} y1={y} x2={xp} y2={yp} stroke={colHex[g.col]} strokeWidth={10 * g.size} opacity={0.35} strokeLinecap="round" />
-              <Galaxy x={x} y={y} s={g.size * (0.55 + 0.45 * s)} rot={g.rot + f * g.spin} col={g.col} spiral={g.spiral} heat={heat} />
+            <g key={i} opacity={ci(s, [0.03, 0.12], [0, 1]) * stampClear(x, y, 100)}>
+              <line x1={x} y1={y} x2={xp} y2={yp} stroke={colHex[g.col]} strokeWidth={10 * g.size} opacity={0.35 * (1 - 0.6 * melt)} strokeLinecap="round" />
+              <Galaxy x={x} y={y} s={g.size * (0.55 + 0.45 * s)} rot={g.rot + f * g.spin} col={g.col} spiral={g.spiral} heat={heat} melt={melt} />
             </g>
           );
         })}
