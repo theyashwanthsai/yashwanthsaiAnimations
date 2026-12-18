@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# audio stems are rebuilt by scripts/synth_audio.py (vo.wav and the mastered mix.wav are kept)
+public/audio/music.wav
+public/audio/sfx.wav
+public/audio/mix_raw.wav

@@ -1,0 +1,44 @@
+{
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lang": "en-us",
+  "preRoll": 0.35,
+  "lineGap": 0.22,
+  "sceneGap": 0.55,
+  "tail": 1.6,
+  "lines": [
+    { "scene": "hook", "chunks": ["Most of the atoms", "in your body", "are 13.8 billion", "years old."],
+      "say": ["Most of the atoms", "in your body", "are thirteen point eight billion", "years old."] },
+    { "scene": "hook", "chunks": ["Let me explain."] },
+
+    { "scene": "rewind", "chunks": ["Rewind the universe,", "and everything", "squeezes together,", "hotter and hotter."] },
+
+    { "scene": "inflation", "chunks": ["In the very first instant,", "space itself stretched", "a hundred trillion", "trillion times."] },
+
+    { "scene": "quarks", "chunks": ["A millionth", "of a second later,", "the universe was", "a boiling soup of quarks."] },
+
+    { "scene": "proton", "chunks": ["They snapped together", "in threes,", "and our hero was born:", "a proton."] },
+
+    { "scene": "reactor", "chunks": ["For a few minutes,", "the whole universe", "was a nuclear reactor,", "fusing protons and neutrons", "into helium."] },
+    { "scene": "reactor", "chunks": ["Our proton dodged", "every collision."] },
+
+    { "scene": "fog", "chunks": ["Then came", "380,000 years", "of fog."],
+      "say": ["Then came", "three hundred and eighty thousand years", "of fog."] },
+    { "scene": "fog", "chunks": ["Light couldn't travel.", "It kept bouncing", "off loose electrons."] },
+
+    { "scene": "atom", "chunks": ["Until things cooled enough", "for our proton", "to catch one,", "and become an atom."] },
+
+    { "scene": "light", "chunks": ["The fog cleared,", "and light", "finally broke free."] },
+
+    { "scene": "cmb", "chunks": ["That light", "still fills the sky today,", "stretched into", "faint microwaves."] },
+
+    { "scene": "stars", "chunks": ["About 100 million", "dark years later,", "gravity lit", "the first stars."],
+      "say": ["About a hundred million", "dark years later,", "gravity lit", "the first stars."] },
+
+    { "scene": "payoff", "chunks": ["And our proton?"] },
+    { "scene": "payoff", "chunks": ["13.8 billion years later,", "it's in a drop of water,", "inside you."],
+      "say": ["Thirteen point eight billion years later,", "it's in a drop of water,", "inside you."] },
+
+    { "scene": "end", "chunks": ["So part of you", "is almost as old", "as time."] }
+  ]
+}
