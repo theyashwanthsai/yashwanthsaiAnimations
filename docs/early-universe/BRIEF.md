@@ -1,6 +1,6 @@
 # Brief: "The oldest part of you"
 
-A 79-second vertical explainer about the early universe, made only with code: Remotion, SVG and three.js. It uses no image or video models. It is the sample film for the five skills in [`skills/`](../../skills).
+A 79-second vertical explainer about the early universe, made only with code: Remotion, SVG and three.js. It uses no image or video models. It is the sample film for the first five skills in [`skills/`](../../skills).
 
 | | |
 |---|---|

@@ -1,0 +1,291 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 28.718,
+ "totalFrames": 862,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 6.509,
+   "startFrame": 0,
+   "endFrame": 195
+  },
+  {
+   "id": "birth",
+   "start": 6.509,
+   "end": 10.6,
+   "startFrame": 195,
+   "endFrame": 318
+  },
+  {
+   "id": "fog",
+   "start": 10.6,
+   "end": 15.609,
+   "startFrame": 318,
+   "endFrame": 468
+  },
+  {
+   "id": "catch",
+   "start": 15.609,
+   "end": 20.063,
+   "startFrame": 468,
+   "endFrame": 602
+  },
+  {
+   "id": "you",
+   "start": 20.063,
+   "end": 28.718,
+   "startFrame": 602,
+   "endFrame": 862
+  }
+ ],
+ "cues": {
+  "hook.atoms": 0.5,
+  "hook.body": 1.61,
+  "hook.number": 2.15,
+  "hook.years": 4.131,
+  "hook.explain": 5.135,
+  "birth.first": 6.859,
+  "birth.newborn": 8.139,
+  "birth.made": 9.599,
+  "fog.years": 10.95,
+  "fog.drift": 13.5,
+  "fog.glow": 14.11,
+  "catch.cool": 15.959,
+  "catch.proton": 16.889,
+  "catch.catch": 18.109,
+  "catch.hydrogen": 19.039,
+  "you.hydrogen": 20.413,
+  "you.water": 21.413,
+  "you.inside": 22.953,
+  "you.carry": 24.046,
+  "you.first": 25.596,
+  "end.title": 25.796,
+  "shot.cutaway": 2.15,
+  "shot.dive": 5.135,
+  "shot.snap": 8.139,
+  "shot.drift": 13.5,
+  "shot.catch": 17.709,
+  "shot.person": 22.953
+ },
+ "sfx": [
+  {
+   "type": "whoosh",
+   "time": 2.083,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "shimmer",
+   "time": 2.633,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "twinkle",
+   "time": 4.164,
+   "gain": 0.35,
+   "pan": -1
+  },
+  {
+   "type": "twinkle",
+   "time": 4.284,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "twinkle",
+   "time": 4.404,
+   "gain": 0.35,
+   "pan": 1
+  },
+  {
+   "type": "twinkle",
+   "time": 4.524,
+   "gain": 0.35,
+   "pan": -1
+  },
+  {
+   "type": "twinkle",
+   "time": 4.644,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 5.468,
+   "gain": 0.8,
+   "pan": 0
+  },
+  {
+   "type": "flash",
+   "time": 6.542,
+   "gain": 1,
+   "pan": 0
+  },
+  {
+   "type": "bubble",
+   "time": 6.992,
+   "gain": 0.3,
+   "pan": -1
+  },
+  {
+   "type": "bubble",
+   "time": 7.262,
+   "gain": 0.3,
+   "pan": 1
+  },
+  {
+   "type": "bubble",
+   "time": 7.532,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "type": "bubble",
+   "time": 7.802,
+   "gain": 0.3,
+   "pan": -1
+  },
+  {
+   "type": "bubble",
+   "time": 8.072,
+   "gain": 0.3,
+   "pan": 1
+  },
+  {
+   "type": "bubble",
+   "time": 8.342,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 8.172,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "type": "snap",
+   "time": 9.432,
+   "gain": 0.6,
+   "pan": -1
+  },
+  {
+   "type": "snap",
+   "time": 9.532,
+   "gain": 0.6,
+   "pan": 0
+  },
+  {
+   "type": "snap",
+   "time": 9.632,
+   "gain": 0.6,
+   "pan": 1
+  },
+  {
+   "type": "born",
+   "time": 9.632,
+   "gain": 0.9,
+   "pan": 0
+  },
+  {
+   "type": "swell",
+   "time": 10.783,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "ping",
+   "time": 11.883,
+   "gain": 0.25,
+   "pan": -1
+  },
+  {
+   "type": "ping",
+   "time": 12.433,
+   "gain": 0.25,
+   "pan": 1
+  },
+  {
+   "type": "ping",
+   "time": 12.983,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "ping",
+   "time": 13.533,
+   "gain": 0.25,
+   "pan": -1
+  },
+  {
+   "type": "ping",
+   "time": 14.083,
+   "gain": 0.25,
+   "pan": 1
+  },
+  {
+   "type": "whoosh",
+   "time": 13.533,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "cool",
+   "time": 15.992,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 16.922,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "catch",
+   "time": 18.142,
+   "gain": 1,
+   "pan": 0
+  },
+  {
+   "type": "shimmer",
+   "time": 19.072,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "bloop",
+   "time": 20.546,
+   "gain": 0.6,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 21.446,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 22.986,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "shimmer",
+   "time": 25.629,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "chime",
+   "time": 26.229,
+   "gain": 0.45,
+   "pan": 0
+  }
+ ]
+}

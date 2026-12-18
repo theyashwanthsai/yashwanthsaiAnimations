@@ -35,6 +35,25 @@ This repo began from three posts that showcase Claude "skills" for making explai
     - Structured prompts.
     - Sourcing every number.
 
+## Five more formats (December 2026)
+
+The `map-explainer`, `whiteboard-explainer`, `kinetic-type`, `math-explainer` and `stick-figure-explainer` skills came from a search of public X posts about making videos with Claude in code. Each post was read for the *format* it shows: what's on screen, how it's timed and why it works. No prompt, kit or skill file from these posts was copied, downloaded or installed, and no account was followed. The skills are original write-ups, and the channels are credited only as the ones that made each format popular.
+
+**Read in full**
+
+| Post | What it shows |
+|---|---|
+| [x.com/claudeskills101/status/2107170117243310471](https://x.com/claudeskills101/status/2107170117243310471) | Eight explainer styles as Claude Code prompts: kinetic typography, whiteboard drawing, isometric workflow, animated data chart, math and concept explainer (Manim), app walkthrough, paper collage, talking-head auto edit. |
+| [x.com/shushant_l/status/2120532062574944342](https://x.com/shushant_l/status/2120532062574944342) | Ten styles, one line each: kinetic type, data chart, node explainer, UI demo, word captions, logo reveal, map route, code typing, counter, stick figure. |
+| [x.com/RoundtableSpace/status/2117583820426019134](https://x.com/RoundtableSpace/status/2117583820426019134) | Six reel formats as skills: 3D cartoon explainers, stick-figure reels, a map route, an exploded phone, a self-drawing graph, minimal line art. |
+| [x.com/finnardley/status/2116339267123212551](https://x.com/finnardley/status/2116339267123212551) | A map explainer in one prompt: paper map, red marker, taped tags, one continuous camera. |
+| [x.com/theoardley/status/2126324252886315357](https://x.com/theoardley/status/2126324252886315357) | Five big YouTube formats as prompts, including a fast history over a globe where the text is the main picture; it also links the author's earlier guide to stickman stories and lecture explainers. |
+| [x.com/itsolelehmann/article/2014740993208188959](https://x.com/itsolelehmann/article/2014740993208188959) and [x.com/mistm1st/status/2118406062814498958](https://x.com/mistm1st/status/2118406062814498958) | Tooling, not format: Remotion's agent skills and the Claude Code + Remotion workflow. |
+
+**Seen in search results:** posts on Remotion map shots ([x.com/Asteri_eth/status/2114082048734359654](https://x.com/Asteri_eth/status/2114082048734359654)), a 3Blue1Brown-style video made from a research paper ([x.com/deedydas/status/2103141339651350646](https://x.com/deedydas/status/2103141339651350646)), a hand-drawn whiteboard video ([x.com/HanZhang415188/status/2103030353174630574](https://x.com/HanZhang415188/status/2103030353174630574)) and Manim for code-rendered math ([x.com/claude_code/status/1947866828904272059](https://x.com/claude_code/status/1947866828904272059)).
+
+**Also found, not yet skills:** isometric workflows, animated data charts, app walkthroughs and code typing, paper collage, exploded views, and low-poly build time-lapses.
+
 ## Tools
 
 - [Remotion](https://www.remotion.dev): video in React. Check the [Remotion license](https://www.remotion.dev/license) before any commercial use.
@@ -42,5 +61,6 @@ This repo began from three posts that showcase Claude "skills" for making explai
 - Inter and Playfair Display, through `@remotion/google-fonts` (SIL Open Font License).
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), run locally through `kokoro-onnx`, for the narration.
 - numpy and soundfile for the synthesized score and SFX, and ffmpeg for measurement.
+- Named by the newer skills, not installed in this repo: `d3-geo`, `topojson-client` and `world-atlas` (Natural Earth data, public domain) for maps; `roughjs` (MIT) for hand-drawn lines; `@remotion/paths` and `@remotion/layout-utils`; KaTeX (MIT) and Manim Community (MIT) for math; `faster-whisper` (MIT) for word timings.
 
 Science sources for every on-screen number are listed in [early-universe/BRIEF.md](early-universe/BRIEF.md#fact-sheet).

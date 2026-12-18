@@ -1,7 +1,7 @@
 # <Film title>: brief
 
 **Audience** curious 16–30 · **Platform** Reels / Shorts · **Length** 60–75 s · **Aspect** 1080×1920 at 30 fps
-**Look** one of: flat-cosmos-explainer, editorial-explainer, story-short-3d
+**Look** one of: flat-cosmos-explainer, editorial-explainer, story-short-3d, map-explainer, whiteboard-explainer, kinetic-type, math-explainer, stick-figure-explainer
 
 ## Studio rules
 

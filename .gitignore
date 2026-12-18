@@ -10,6 +10,9 @@ out
 public/audio/music.wav
 public/audio/sfx.wav
 public/audio/mix_raw.wav
+public/audio/samples/*/music.wav
+public/audio/samples/*/sfx.wav
+public/audio/samples/*/mix_raw.wav
 
 # Python bytecode
 __pycache__/

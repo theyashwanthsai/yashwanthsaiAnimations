@@ -30,6 +30,11 @@ Pick one look and use it for the whole film. Each look is its own skill:
 | `flat-cosmos-explainer` | flat vector, deep indigo, glowing light sources, a mascot | science, space, biology, "what if" |
 | `editorial-explainer` | maps, photo cards, highlighted words, big sourced numbers | news, economics, history, geopolitics |
 | `story-short-3d` | vertical 3D story with a narrator, cutaways, phrase captions | "this man did X", "what happens if", how-it-works shorts |
+| `map-explainer` | one continuous camera over a paper map, red marker, taped paper tags | geography, borders, routes, "why is this place like this" |
+| `whiteboard-explainer` | black marker drawings that draw themselves, one accent color | ideas, business, psychology, how-it-works |
+| `kinetic-type` | the narration as big type that lands word by word | hooks, quotes, opinions, launches, fast lists |
+| `math-explainer` | dark board, color-coded symbols, equations that build and transform | math, physics, machine learning, statistics |
+| `stick-figure-explainer` | stick figures with poses and speech bubbles, reaction cuts | "what if" stories, life advice, comic explainers |
 
 Devices from other skills are allowed when they help someone understand, such as a sourced big number inside a flat-cosmos film. Keep one palette and one type system.
 
@@ -117,7 +122,7 @@ The damping ratio is ζ = c / (2√(k·m)). Remotion's default `spring()` (mass 
 - **Score.** Synthesize it in code, with no samples or licenses. `audio_kit.py` has the parts: detuned pads, plucks, a sub, bells, glides, filtered noise, and a 24-sound SFX bank (`whoosh`, `pop`, `tick`, `boom`, `flash`, `shimmer`, `chime`, `swell`, `ignite` and more; the full list is in `sfx_make`). Write the film's score as `build_music(kit, tl, n)` in `docs/<film>/score.py`, starting from `templates/score.py`. A pad follows the story's temperature or mood, and a filter opens on reveals. Plucks give character beats, a sub drop marks big moments, filtered-noise whooshes carry transitions, and high partials make shimmer. Without a score file you get `default_score`: one chord per scene.
 - **One command mixes and masters:**
   `python <skill-dir>/scripts/synth_audio.py --score docs/<film>/score.py`
-  It reads `public/audio/vo.wav` and `src/data/timeline.json`, and writes `music.wav`, `sfx.wav`, `mix_raw.wav` and the master `mix.wav` to `public/audio/`.
+  It reads `public/audio/vo.wav` and `src/data/timeline.json`, and writes `music.wav`, `sfx.wav`, `mix_raw.wav` and the master `mix.wav` to `public/audio/`. For a second cut in the same project, such as one voice under several looks, give it `--timeline`, `--audio-dir` and `--vo`. `--music-under` sets how far the music sits under the voice: 15 LU by default, 22 or more for a 3D story short, where the SFX carry the action.
 - **Mix.** Measure, don't guess. Set the music about 15 LU under the voice by measured loudness, then duck it another 6 dB under speech. Normalize every SFX hit to the same peak and then apply its own gain, about 7 dB under the voice. Sustained tones such as glides and pads sound far louder than clicks at the same peak, so give them half the gain.
 - **Master.** Compress the voice gently (3:1 above −12 dBFS), then use a look-ahead limiter and adjust gain until the mix reads −14 LUFS integrated with a true peak of −2 dBTP or lower. AAC encoding raises peaks by up to about 1 dB, so the limiter's ceiling is −3.3 dBFS. **Measure again on the final AAC file.**
 - **Mux.** Don't trust the renderer's audio pass. Put the mastered WAV onto the rendered picture with ffmpeg (section 8).

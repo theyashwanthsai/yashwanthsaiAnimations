@@ -1,0 +1,24 @@
+{
+  "voice": "bm_george",
+  "speed": 1.12,
+  "lang": "en-gb",
+  "preRoll": 0.35,
+  "lineGap": 0.22,
+  "sceneGap": 0.55,
+  "tail": 1.6,
+  "lines": [
+    { "scene": "hook", "chunks": ["Most of the atoms", "in your body", "are 13.8 billion", "years old."],
+      "say": ["Most of the atoms", "in your body", "are thirteen point eight billion", "years old."] },
+    { "scene": "hook", "chunks": ["Let me explain."] },
+
+    { "scene": "birth", "chunks": ["In its first second,", "the newborn universe", "made protons."] },
+
+    { "scene": "fog", "chunks": ["For 380,000 years,", "they drifted", "through a glowing fog."],
+      "say": ["For three hundred and eighty thousand years,", "they drifted", "through a glowing fog."] },
+
+    { "scene": "catch", "chunks": ["Then it cooled,", "and each proton", "caught an electron:", "hydrogen."] },
+
+    { "scene": "you", "chunks": ["That hydrogen", "is in every drop of water", "inside you."] },
+    { "scene": "you", "chunks": ["So you're carrying", "a piece of", "the first second of time."] }
+  ]
+}

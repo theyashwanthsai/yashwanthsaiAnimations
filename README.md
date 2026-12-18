@@ -1,6 +1,6 @@
 # yashwanthsaiAnimations
 
-Five Claude skills for making explainer videos entirely in code, and a sample film made with them. Everything is built with Remotion, SVG and three.js. There are no image or video models, and a film costs $0 in generation fees.
+Ten Claude skills for making explainer videos entirely in code, and a sample film made with them. Everything is built with Remotion, SVG and three.js (and Manim for math). There are no image or video models, and a film costs $0 in generation fees.
 
 <p align="center">
   <img src="docs/early-universe/frames/hook.jpg" width="200" alt="Hook: a person made of atoms, with 13.8 billion years old" />
@@ -11,9 +11,11 @@ Five Claude skills for making explainer videos entirely in code, and a sample fi
 
 The sample film is **"The oldest part of you"**. It is a 79-second vertical explainer about the early universe. A British narrator follows one proton from the first microsecond to a drop of water inside you, and the proton talks back in its own voice. Download it from the [latest release](https://github.com/siddharthprakash1/yashwanthsaiAnimations/releases/latest).
 
+The latest release also has four 29-second **style samples**. Three tell the same short story with the same voice, one in each of the flat-cosmos, editorial and 3D story looks, and the fourth plays all three side by side. Their code is in [`src/samples/`](src/samples), which Studio shows in the `StyleSamples` folder. Their brief, rebuild commands and QA notes are in [`docs/style-samples/`](docs/style-samples).
+
 ## The skills
 
-Each skill is a folder in [`skills/`](skills) and works on its own. Install one, two or all five.
+Each skill is a folder in [`skills/`](skills) and works on its own. Install one, two or all ten.
 
 | Skill | Use it for |
 |---|---|
@@ -22,6 +24,11 @@ Each skill is a folder in [`skills/`](skills) and works on its own. Install one,
 | [`flat-cosmos-explainer`](skills/flat-cosmos-explainer/SKILL.md) | The flat-vector science look made popular by channels like Kurzgesagt: indigo space, mascots, pill labels, cutaways, color as temperature |
 | [`editorial-explainer`](skills/editorial-explainer/SKILL.md) | The editorial look made popular by channels like Vox: maps, photo cards, highlighted text, big sourced numbers, dashed circles |
 | [`story-short-3d`](skills/story-short-3d/SKILL.md) | The narrated 3D short made popular by channels like Zack D. Films: one strange premise, stylized three.js shots, cutaways, phrase captions |
+| [`map-explainer`](skills/map-explainer/SKILL.md) | The map documentary made popular by channels like RealLifeLore and Johnny Harris: one continuous camera over a paper map, red marker lines, taped paper tags, measuring lines |
+| [`whiteboard-explainer`](skills/whiteboard-explainer/SKILL.md) | The hand-drawn whiteboard explainer made popular by RSA Animate: marker strokes that draw in sync with the voice, one accent color, a board that pulls back at the end |
+| [`kinetic-type`](skills/kinetic-type/SKILL.md) | Kinetic typography: the narration becomes the picture, word by word, with slams, stacks, slides and swaps on word-level timing |
+| [`math-explainer`](skills/math-explainer/SKILL.md) | The visual math explainer made popular by channels like 3Blue1Brown: color-coded symbols, equations that build and transform, graphs and shapes that show why (Manim or Remotion + KaTeX) |
+| [`stick-figure-explainer`](skills/stick-figure-explainer/SKILL.md) | Stick-figure stories for Shorts and Reels: posed figures with expressions, speech bubbles, reaction cuts, phrase captions |
 
 A style skill on its own gives Claude the look, the motion rules and five core pipeline rules. Add `explainer-studio` for the whole pipeline: the voice, a timeline built from it, the sound, and QA reported as numbers. Use `voiceover` on its own to narrate any video, made with these skills or not.
 
@@ -38,7 +45,7 @@ Every skill is its own plugin in this repo's marketplace. In Claude Code, run:
 /plugin install explainer-studio@explainer-skills
 ```
 
-Install `voiceover`, `flat-cosmos-explainer`, `editorial-explainer` or `story-short-3d` the same way. In a terminal, the same commands are `claude plugin marketplace add …` and `claude plugin install …`. To get updates, run `/plugin marketplace update explainer-skills`.
+Install any other skill the same way, such as `voiceover`, `map-explainer` or `kinetic-type`. In a terminal, the same commands are `claude plugin marketplace add …` and `claude plugin install …`. To get updates, run `/plugin marketplace update explainer-skills`.
 
 ### Claude Code, by copying a folder
 
@@ -64,6 +71,8 @@ The tools in `explainer-studio` and `voiceover` run on your own machine:
 - **Node 18+ and ffmpeg** for the timeline, stills, QA and grain.
 - **Python 3.10+ with `numpy` and `soundfile`** for the score, SFX and master.
 - **For the voice**, which is all `voiceover` needs: Python with `kokoro-onnx`, `soundfile` and `numpy`, plus the Kokoro-82M model files `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [kokoro-onnx model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Put them in `~/tts-models/kokoro/` or point `$KOKORO_DIR` at them.
+
+Some style skills also name libraries to add to your film's project: `d3-geo` and `world-atlas` for `map-explainer`, `roughjs` for `whiteboard-explainer`, and KaTeX or Manim Community (with LaTeX) for `math-explainer`.
 
 ## Make the sample film
 
@@ -103,16 +112,18 @@ The second step puts the mastered mix straight onto the picture. That way Remoti
 ## Layout
 
 ```
-skills/                  the five skills, one folder each (explainer-studio and voiceover also hold scripts/ and templates/)
+skills/                  the ten skills, one folder each (explainer-studio and voiceover also hold scripts/ and templates/)
 .claude-plugin/          marketplace.json: each skill as its own Claude Code plugin
 tools/check-skills.mjs   checks that every skill installs on its own (npm run lint runs it)
 docs/early-universe/     BRIEF.md, script.json, beats.mjs, score.py, NOTES.md (QA log), frames/
+docs/style-samples/      the style samples: BRIEF.md, script.json, cues.mjs, beats and score per look, NOTES.md (QA log)
 docs/SOURCES.md          posts studied, what was not used, credits
 src/EarlyUniverse.tsx    the composition: sky -> matter layers -> scenes -> hero -> time stamp -> captions -> grain
 src/scenes/              one file per beat (Hook, Rewind, Inflation, Soup, Reactor, Plasma, CMB3D, FirstStars, Finale)
 src/layers/              continuous layers that span scenes (QuarkField, Plasma, Hero)
 src/components/          Background (color = temperature), Captions, TimeStamp, Labels, Art (mascot), Speech (bubbles), Cosmos, Grain
 src/lib/                 easing helpers, text widths, and the screen zones that particles fade out of
+src/samples/             the style samples: one story in three looks (src/data/samples/ holds their clocks)
 src/data/                vo.json and timeline.json: the master clock
 ```
 

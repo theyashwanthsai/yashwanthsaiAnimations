@@ -1,0 +1,299 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 28.718,
+ "totalFrames": 862,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 6.509,
+   "startFrame": 0,
+   "endFrame": 195
+  },
+  {
+   "id": "birth",
+   "start": 6.509,
+   "end": 10.6,
+   "startFrame": 195,
+   "endFrame": 318
+  },
+  {
+   "id": "fog",
+   "start": 10.6,
+   "end": 15.609,
+   "startFrame": 318,
+   "endFrame": 468
+  },
+  {
+   "id": "catch",
+   "start": 15.609,
+   "end": 20.063,
+   "startFrame": 468,
+   "endFrame": 602
+  },
+  {
+   "id": "you",
+   "start": 20.063,
+   "end": 28.718,
+   "startFrame": 602,
+   "endFrame": 862
+  }
+ ],
+ "cues": {
+  "hook.atoms": 0.5,
+  "hook.body": 1.61,
+  "hook.number": 2.15,
+  "hook.years": 4.131,
+  "hook.explain": 5.135,
+  "birth.first": 6.859,
+  "birth.newborn": 8.139,
+  "birth.made": 9.599,
+  "fog.years": 10.95,
+  "fog.drift": 13.5,
+  "fog.glow": 14.11,
+  "catch.cool": 15.959,
+  "catch.proton": 16.889,
+  "catch.catch": 18.109,
+  "catch.hydrogen": 19.039,
+  "you.hydrogen": 20.413,
+  "you.water": 21.413,
+  "you.inside": 22.953,
+  "you.carry": 24.046,
+  "you.first": 25.596,
+  "end.title": 25.796,
+  "hook.w0": 0.35,
+  "hook.w1": 0.665,
+  "hook.w2": 0.98,
+  "hook.w3": 1.295,
+  "hook.w4": 1.61,
+  "hook.w5": 1.79,
+  "hook.w6": 1.97,
+  "end.number": 26.696
+ },
+ "sfx": [
+  {
+   "type": "tick",
+   "time": 0.383,
+   "gain": 0.28,
+   "pan": -0.3
+  },
+  {
+   "type": "tick",
+   "time": 0.698,
+   "gain": 0.28,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 1.013,
+   "gain": 0.28,
+   "pan": 0.3
+  },
+  {
+   "type": "tick",
+   "time": 1.328,
+   "gain": 0.28,
+   "pan": -0.3
+  },
+  {
+   "type": "tick",
+   "time": 1.643,
+   "gain": 0.28,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 1.823,
+   "gain": 0.28,
+   "pan": 0.3
+  },
+  {
+   "type": "tick",
+   "time": 2.003,
+   "gain": 0.28,
+   "pan": -0.3
+  },
+  {
+   "type": "pop",
+   "time": 2.183,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "type": "counter",
+   "time": 2.283,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 4.164,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 5.168,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 5.518,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 6.542,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 6.992,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 7.072,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 7.152,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "tick",
+   "time": 7.232,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 7.392,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 8.172,
+   "gain": 0.3,
+   "pan": 0
+  },
+  {
+   "type": "snap",
+   "time": 9.632,
+   "gain": 0.7,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 9.832,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 10.132,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 10.883,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "counter",
+   "time": 10.983,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 14.143,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 15.992,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 16.922,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 17.792,
+   "gain": 0.35,
+   "pan": 0
+  },
+  {
+   "type": "catch",
+   "time": 18.142,
+   "gain": 0.8,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 19.072,
+   "gain": 0.55,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 19.372,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 20.096,
+   "gain": 0.4,
+   "pan": 0
+  },
+  {
+   "type": "counter",
+   "time": 21.446,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 23.186,
+   "gain": 0.25,
+   "pan": 0
+  },
+  {
+   "type": "whoosh",
+   "time": 23.879,
+   "gain": 0.45,
+   "pan": 0
+  },
+  {
+   "type": "pop",
+   "time": 25.629,
+   "gain": 0.5,
+   "pan": 0
+  },
+  {
+   "type": "chime",
+   "time": 26.729,
+   "gain": 0.55,
+   "pan": 0
+  }
+ ]
+}
